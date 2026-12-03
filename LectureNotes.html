@@ -76,25 +76,91 @@
       padding-bottom: 15px; border-bottom: 2px solid var(--bg-base);
     }
 
-    .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
-    .file-item {
+    /* Folder Hierarchy Styles */
+    .tree-root { display: flex; flex-direction: column; gap: 16px; }
+    
+    details.folder-group {
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
       background: var(--card-alt);
+      overflow: hidden;
+    }
+    details.folder-group > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border-bottom: 1px solid transparent;
+      transition: background 0.2s;
+      user-select: none;
+    }
+    details.folder-group[open] > summary {
+      border-bottom-color: var(--border-subtle);
+    }
+    details.folder-group > summary:hover {
+      background: var(--blue-soft);
+    }
+    details.folder-group > summary::-webkit-details-marker { display: none; }
+
+    .folder-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+    .folder-title i.fa-folder,
+    .folder-title i.fa-folder-open {
+      color: var(--amber);
+      font-size: 1.1rem;
+    }
+    .folder-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .chevron {
+      transition: transform 0.2s;
+      font-size: 0.8rem;
+    }
+    details.folder-group[open] > summary .chevron {
+      transform: rotate(90deg);
+    }
+
+    .folder-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .file-item {
+      background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px 16px;
       display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
       transition: all 0.2s;
     }
-    .file-item:hover { border-color: var(--blue-primary); transform: translateY(-2px); }
+    .file-item:hover { border-color: var(--blue-primary); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
     .file-info { display: flex; align-items: center; gap: 12px; overflow: hidden; }
-    .file-info i { font-size: 1.2rem; color: var(--blue-primary); flex-shrink: 0; }
+    .file-info i { font-size: 1.25rem; color: var(--blue-primary); flex-shrink: 0; }
     .file-name {
-      font-size: 0.95rem; font-weight: 600; color: var(--text-main);
+      font-size: 0.92rem; font-weight: 600; color: var(--text-main);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .btn-download {
       color: var(--emerald); background: var(--emerald-soft);
-      width: 36px; height: 36px; border-radius: 8px;
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       text-decoration: none; transition: 0.2s;
     }
@@ -156,60 +222,149 @@
   </footer>
 
   <script>
-    /**
-     * Fetches files from a GitHub repository using the Contents API.
-     * It filters for PDFs and common document formats.
-     */
-    async function fetchRepoFiles(repoName, containerId) {
-      const container = document.getElementById(containerId);
-      const apiUrl = `https://api.github.com/repos/shahab-shahidi/${repoName}/contents`;
+    const ALLOWED_EXTENSIONS = ['.pdf', '.docx', '.pptx'];
 
-      try {
-        const response = await fetch(apiUrl);
-        
-        if (!response.ok) {
-          if (response.status === 403) throw new Error("API rate limit exceeded. Please try again later.");
-          if (response.status === 404) throw new Error("Repository not found or is private.");
-          throw new Error("Failed to fetch repository data.");
+    function getFileIcon(filename) {
+      const lower = filename.toLowerCase();
+      if (lower.endsWith('.pdf')) return 'fa-file-pdf';
+      if (lower.endsWith('.docx')) return 'fa-file-word';
+      if (lower.endsWith('.pptx')) return 'fa-file-powerpoint';
+      return 'fa-file';
+    }
+
+    function formatDisplayName(filename) {
+      return filename.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").trim();
+    }
+
+    function buildTree(items, repoName, branch) {
+      const root = { folders: {}, files: [] };
+
+      for (const item of items) {
+        const parts = item.path.split('/');
+        const fileName = parts.pop();
+        let current = root;
+
+        for (const folderName of parts) {
+          if (!current.folders[folderName]) {
+            current.folders[folderName] = { folders: {}, files: [] };
+          }
+          current = current.folders[folderName];
         }
 
-        const data = await response.json();
-        
-        // Filter for documents (PDF, DOCX) and ignore hidden files
-        const filteredFiles = data.filter(file => {
-          const name = file.name.toLowerCase();
-          return file.type === 'file' && 
-                 (name.endsWith('.pdf') || name.endsWith('.docx') || name.endsWith('.pptx')) &&
-                 !name.startsWith('.');
+        const encodedPath = item.path.split('/').map(encodeURIComponent).join('/');
+        current.files.push({
+          name: fileName,
+          displayName: formatDisplayName(fileName),
+          downloadUrl: `https://raw.githubusercontent.com/shahab-shahidi/${repoName}/${branch}/${encodedPath}`
+        });
+      }
+
+      return root;
+    }
+
+    function countFiles(node) {
+      let total = node.files.length;
+      for (const sub of Object.values(node.folders)) {
+        total += countFiles(sub);
+      }
+      return total;
+    }
+
+    function renderNode(node) {
+      let html = '';
+
+      // Render folders first (sorted alphabetically)
+      const folderNames = Object.keys(node.folders).sort((a, b) => a.localeCompare(b));
+      for (const folderName of folderNames) {
+        const subNode = node.folders[folderName];
+        const totalFiles = countFiles(subNode);
+        if (totalFiles === 0) continue;
+
+        html += `
+          <details class="folder-group" open>
+            <summary>
+              <span class="folder-title">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>${formatDisplayName(folderName)}</span>
+              </span>
+              <span class="folder-meta">
+                <span>${totalFiles} ${totalFiles === 1 ? 'file' : 'files'}</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+              </span>
+            </summary>
+            <div class="folder-content">
+              ${renderNode(subNode)}
+            </div>
+          </details>
+        `;
+      }
+
+      // Render files in current directory (sorted alphabetically)
+      if (node.files.length > 0) {
+        const sortedFiles = [...node.files].sort((a, b) => a.name.localeCompare(b.name));
+        html += `<div class="file-list">`;
+        html += sortedFiles.map(file => `
+          <div class="file-item">
+            <div class="file-info">
+              <i class="fa-solid ${getFileIcon(file.name)}"></i>
+              <span class="file-name" title="${file.name}">${file.displayName}</span>
+            </div>
+            <a href="${file.downloadUrl}" target="_blank" class="btn-download" title="Download">
+              <i class="fa-solid fa-download"></i>
+            </a>
+          </div>
+        `).join('');
+        html += `</div>`;
+      }
+
+      return html;
+    }
+
+    async function fetchRepoFiles(repoName, containerId) {
+      const container = document.getElementById(containerId);
+
+      try {
+        // 1. Get default branch of the repository
+        const repoRes = await fetch(`https://api.github.com/repos/shahab-shahidi/${repoName}`);
+        if (!repoRes.ok) {
+          if (repoRes.status === 403) throw new Error("API rate limit exceeded. Please try again later.");
+          if (repoRes.status === 404) throw new Error("Repository not found or is private.");
+          throw new Error("Failed to fetch repository metadata.");
+        }
+        const repoData = await repoRes.json();
+        const defaultBranch = repoData.default_branch || 'main';
+
+        // 2. Fetch full recursive tree
+        const treeRes = await fetch(`https://api.github.com/repos/shahab-shahidi/${repoName}/git/trees/${defaultBranch}?recursive=1`);
+        if (!treeRes.ok) {
+          if (treeRes.status === 403) throw new Error("API rate limit exceeded. Please try again later.");
+          throw new Error("Failed to fetch repository tree.");
+        }
+        const treeData = await treeRes.json();
+
+        // Filter for allowed document files and ignore hidden files/folders
+        const filteredItems = (treeData.tree || []).filter(item => {
+          if (item.type !== 'blob') return false;
+          const segments = item.path.split('/');
+          if (segments.some(seg => seg.startsWith('.'))) return false;
+          const lower = item.path.toLowerCase();
+          return ALLOWED_EXTENSIONS.some(ext => lower.endsWith(ext));
         });
 
-        if (filteredFiles.length === 0) {
+        if (filteredItems.length === 0) {
           container.innerHTML = `
             <div class="status-msg">
               <i class="fa-solid fa-folder-open"></i>
-              No lecture notes (PDFs) found in this repository.
+              No lecture notes found in this repository.
             </div>
           `;
           return;
         }
 
-        // Render the files
+        const tree = buildTree(filteredItems, repoName, defaultBranch);
         container.classList.remove('status-msg');
-        container.classList.add('file-list');
-        container.innerHTML = filteredFiles.map(file => {
-          const displayName = file.name.replace(/\.[^/.]+$/, "").replace(/-/g, " ").replace(/_/g, " ");
-          return `
-            <div class="file-item">
-              <div class="file-info">
-                <i class="fa-solid fa-file-pdf"></i>
-                <span class="file-name" title="${file.name}">${displayName}</span>
-              </div>
-              <a href="${file.download_url}" target="_blank" class="btn-download" title="Download">
-                <i class="fa-solid fa-download"></i>
-              </a>
-            </div>
-          `;
-        }).join('');
+        container.classList.add('tree-root');
+        container.innerHTML = renderNode(tree);
 
       } catch (error) {
         container.innerHTML = `
@@ -221,7 +376,6 @@
       }
     }
 
-    // Initialize fetching on page load
     document.addEventListener('DOMContentLoaded', () => {
       fetchRepoFiles('AnalyticalMechanics', 'analytical-files');
       fetchRepoFiles('FluidMechanics', 'fluid-files');
