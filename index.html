@@ -302,6 +302,10 @@
       background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
     }
 
+    #talks {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+    }
+
     #academic {
       background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
     }
@@ -619,15 +623,16 @@
       </a>
 
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#research">Research</a>
         <a href="publications.html">Publications</a>
-        <a href="#codes">Codes</a>
-        <a href="#apps">Apps</a>
+        <a href="Codes.html">Codes</a>
+        <a href="AndroidApps.html">Apps</a>
         <a href="LectureNotes.html">Teaching</a>
-        <a href="#book">Book</a>
-        <a href="#academic">Positions</a>
-        <a href="#education">Education</a>
+        <a href="Talks.html">Talks</a>
+        <a href="index.html#book">Book</a>
+        <a href="index.html#academic">Positions</a>
+        <a href="index.html#education">Education</a>
       </div>
     </div>
   </nav>
@@ -643,7 +648,7 @@
         <h1>Shahab Shahidi</h1>
         <div class="hero-subtitle">Department of Physics, Damghan University</div>
 
-               <div class="contact-grid">
+        <div class="contact-grid">
           <div class="contact-item">
             <i class="fa-solid fa-envelope"></i>
             <div>
@@ -676,7 +681,6 @@
             </div>
           </div>
         </div>
-
 
         <div class="hero-actions">
           <a href="publications.html" class="btn btn-blue">
@@ -766,7 +770,6 @@
       </div>
 
       <div id="latestPubList">
-        <!-- Article 1 -->
         <article class="pub-mini-card">
           <div style="font-size: 1.05rem; font-weight: 700; color: var(--blue-dark); line-height: 1.45;">
             <a href="https://inspirehep.net/literature?q=a%20Shahab.Shahidi.1" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
@@ -793,7 +796,6 @@
           </div>
         </article>
 
-        <!-- Article 2 -->
         <article class="pub-mini-card">
           <div style="font-size: 1.05rem; font-weight: 700; color: var(--blue-dark); line-height: 1.45;">
             <a href="https://inspirehep.net/literature?q=a%20Shahab.Shahidi.1" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
@@ -984,6 +986,42 @@
       </div>
     </section>
 
+    <section class="card" id="talks">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-chalkboard-user" style="color: var(--blue-primary);"></i>
+          Talks &amp; Presentations
+        </h2>
+
+        <a href="Talks.html" class="btn btn-blue" style="padding: 6px 14px; font-size: 0.85rem;">
+          View All Talks
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="grid-2" id="latestTalksList" style="margin-bottom: 0;">
+        <div class="resource-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="resource-tag" style="background: var(--blue-soft); color: #0369a1;">
+                <i class="fa-solid fa-microphone-lines"></i>
+                Talk
+              </span>
+              <a href="https://github.com/shahab-shahidi/Talks" target="_blank" rel="noopener noreferrer" aria-label="Open Talks repository" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">Loading Talks...</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Fetching latest presentations from the Talks repository.</p>
+          </div>
+          <a href="Talks.html" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 15px; font-size: 0.85rem;">
+            <i class="fa-solid fa-presentation-screen"></i>
+            All Talks
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="book-card" id="book">
       <div class="book-icon">
         <i class="fa-solid fa-book-bookmark"></i>
@@ -1154,7 +1192,97 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', loadLatestPublications);
+    async function loadLatestTalks() {
+      const container = document.getElementById('latestTalksList');
+
+      try {
+        const response = await fetch('https://api.github.com/repos/shahab-shahidi/Talks/contents');
+        if (!response.ok) {
+          throw new Error('Could not fetch Talks repository');
+        }
+
+        const contents = await response.json();
+        if (!Array.isArray(contents) || contents.length === 0) {
+          throw new Error('No items found in Talks repository');
+        }
+
+        const filtered = contents.filter(entry => {
+          const name = (entry.name || '').toLowerCase();
+          return !name.startsWith('.') && name !== 'readme.md' && name !== 'license';
+        });
+
+        const latestTwo = (filtered.length > 0 ? filtered : contents).slice(-2).reverse();
+
+        container.innerHTML = latestTwo.map(entry => {
+          const rawName = entry.name || 'Presentation';
+          const cleanTitle = escapeHTML(rawName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' '));
+          const linkUrl = escapeHTML(entry.html_url || 'Talks.html');
+          const tagLabel = entry.type === 'dir' ? 'Folder' : escapeHTML((rawName.split('.').pop() || 'Talk').toUpperCase());
+
+          return `
+            <article class="resource-box">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span class="resource-tag" style="background: var(--blue-soft); color: #0369a1;">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    ${tagLabel}
+                  </span>
+                  <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${cleanTitle}" style="color: var(--text-muted);">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">${cleanTitle}</h3>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Presentation material from the Talks repository.</p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 14px; font-size: 0.85rem;">
+                  <i class="fa-brands fa-github"></i>
+                  Open Item
+                </a>
+                <a href="Talks.html" class="btn btn-amber-outline" style="width: fit-content; padding: 7px 14px; font-size: 0.85rem;">
+                  <i class="fa-solid fa-list"></i>
+                  Talks Page
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (error) {
+        console.warn(error.message);
+        container.innerHTML = `
+          <article class="resource-box">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span class="resource-tag" style="background: var(--blue-soft); color: #0369a1;">
+                  <i class="fa-solid fa-microphone-lines"></i>
+                  Talks
+                </span>
+                <a href="https://github.com/shahab-shahidi/Talks" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted);">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">Research Seminars &amp; Talks</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">Slides and talks on modified gravity, cosmology, and theoretical physics.</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="Talks.html" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 14px; font-size: 0.85rem;">
+                <i class="fa-solid fa-arrow-right"></i>
+                Go to Talks.html
+              </a>
+              <a href="https://github.com/shahab-shahidi/Talks" target="_blank" rel="noopener noreferrer" class="btn btn-amber-outline" style="width: fit-content; padding: 7px 14px; font-size: 0.85rem;">
+                <i class="fa-brands fa-github"></i>
+                Repository
+              </a>
+            </div>
+          </article>
+        `;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLatestPublications();
+      loadLatestTalks();
+    });
   </script>
 </body>
 </html>
