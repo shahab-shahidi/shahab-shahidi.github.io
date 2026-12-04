@@ -999,28 +999,13 @@
         </a>
       </div>
 
-      <div class="grid-2" id="latestTalksList" style="margin-bottom: 0;">
-        <div class="resource-box">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-              <span class="resource-tag" style="background: var(--blue-soft); color: #0369a1;">
-                <i class="fa-solid fa-microphone-lines"></i>
-                Talk
-              </span>
-              <a href="https://github.com/shahab-shahidi/Talks" target="_blank" rel="noopener noreferrer" aria-label="Open Talks repository" style="color: var(--text-muted);">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              </a>
-            </div>
-            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">Loading Talks...</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Fetching latest presentations from the Talks repository.</p>
-          </div>
-          <a href="Talks.html" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 15px; font-size: 0.85rem;">
-            <i class="fa-solid fa-presentation-screen"></i>
-            All Talks
-          </a>
+      <div id="latestTalksList" class="pub-list" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 0;">
+        <div class="pub-item" style="padding: 16px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; background: var(--bg-soft, #f8fafc);">
+          <div style="color: var(--text-muted); font-size: 0.92rem;">Loading latest talks...</div>
         </div>
       </div>
     </section>
+
 
     <section class="book-card" id="book">
       <div class="book-icon">
@@ -1192,92 +1177,85 @@
       }
     }
 
-    async function loadLatestTalks() {
-      const container = document.getElementById('latestTalksList');
+async function loadLatestTalks() {
+  const container = document.getElementById('latestTalksList');
+  if (!container) return;
 
-      try {
-        const response = await fetch('https://api.github.com/repos/shahab-shahidi/Talks/contents');
-        if (!response.ok) {
-          throw new Error('Could not fetch Talks repository');
-        }
+  // استخراج تاریخ از ابتدای نام فایل برای مرتب‌سازی دقیق
+  function parseTalkEntry(item) {
+    const rawName = item.name.replace(/\.[^/.]+$/, ''); // حذف پسوند فایل مثل .pdf
+    
+    // تشخیص تاریخ در ابتدای نام مثل 2026-04-15 یا 2025_11_02 یا 2024
+    const dateMatch = rawName.match(/^(\d{4}(?:[-_.]\d{1,2}(?:[-_.]\d{1,2})?)?)[\s\-_.]*(.*)$/);
+    
+    let dateStr = '';
+    let sortKey = '0000-00-00';
+    let cleanTitle = rawName;
 
-        const contents = await response.json();
-        if (!Array.isArray(contents) || contents.length === 0) {
-          throw new Error('No items found in Talks repository');
-        }
-
-        const filtered = contents.filter(entry => {
-          const name = (entry.name || '').toLowerCase();
-          return !name.startsWith('.') && name !== 'readme.md' && name !== 'license';
-        });
-
-        const latestTwo = (filtered.length > 0 ? filtered : contents).slice(-2).reverse();
-
-        container.innerHTML = latestTwo.map(entry => {
-          const rawName = entry.name || 'Presentation';
-          const cleanTitle = escapeHTML(rawName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' '));
-          const linkUrl = escapeHTML(entry.html_url || 'Talks.html');
-          const tagLabel = entry.type === 'dir' ? 'Folder' : escapeHTML((rawName.split('.').pop() || 'Talk').toUpperCase());
-
-          return `
-            <article class="resource-box">
-              <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                  <span class="resource-tag" style="background: var(--blue-soft); color: #0369a1;">
-                    <i class="fa-solid fa-microphone-lines"></i>
-                    ${tagLabel}
-                  </span>
-                  <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${cleanTitle}" style="color: var(--text-muted);">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </div>
-                <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">${cleanTitle}</h3>
-                <p style="color: var(--text-muted); font-size: 0.92rem;">Presentation material from the Talks repository.</p>
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 14px; font-size: 0.85rem;">
-                  <i class="fa-brands fa-github"></i>
-                  Open Item
-                </a>
-                <a href="Talks.html" class="btn btn-amber-outline" style="width: fit-content; padding: 7px 14px; font-size: 0.85rem;">
-                  <i class="fa-solid fa-list"></i>
-                  Talks Page
-                </a>
-              </div>
-            </article>
-          `;
-        }).join('');
-      } catch (error) {
-        console.warn(error.message);
-        container.innerHTML = `
-          <article class="resource-box">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <span class="resource-tag" style="background: var(--blue-soft); color: #0369a1;">
-                  <i class="fa-solid fa-microphone-lines"></i>
-                  Talks
-                </span>
-                <a href="https://github.com/shahab-shahidi/Talks" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted);">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-              </div>
-              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">Research Seminars &amp; Talks</h3>
-              <p style="color: var(--text-muted); font-size: 0.92rem;">Slides and talks on modified gravity, cosmology, and theoretical physics.</p>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <a href="Talks.html" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 14px; font-size: 0.85rem;">
-                <i class="fa-solid fa-arrow-right"></i>
-                Go to Talks.html
-              </a>
-              <a href="https://github.com/shahab-shahidi/Talks" target="_blank" rel="noopener noreferrer" class="btn btn-amber-outline" style="width: fit-content; padding: 7px 14px; font-size: 0.85rem;">
-                <i class="fa-brands fa-github"></i>
-                Repository
-              </a>
-            </div>
-          </article>
-        `;
-      }
+    if (dateMatch) {
+      dateStr = dateMatch[1].replace(/[_./]/g, '-');
+      // استانداردسازی تاریخ برای مرتب‌سازی زمانی دقیق
+      const parts = dateStr.split('-');
+      const y = parts[0];
+      const m = parts[1] ? parts[1].padStart(2, '0') : '00';
+      const d = parts[2] ? parts[2].padStart(2, '0') : '00';
+      sortKey = `${y}-${m}-${d}`;
+      cleanTitle = dateMatch[2] || rawName;
     }
+
+    cleanTitle = cleanTitle.replace(/[-_]+/g, ' ').trim();
+
+    // لینک مستقیم مشاهده فایل یا پوشه
+    const viewUrl = item.type === 'file' && item.download_url ? item.download_url : item.html_url;
+
+    return {
+      title: cleanTitle || rawName,
+      date: dateStr,
+      sortKey: sortKey,
+      url: viewUrl
+    };
+  }
+
+  try {
+    const response = await fetch('https://api.github.com/repos/shahab-shahidi/Talks/contents/');
+    if (!response.ok) throw new Error('Failed to fetch Talks repository');
+    const items = await response.json();
+
+    const validItems = items.filter(item => 
+      !item.name.startsWith('.') && 
+      !['readme.md', 'license', 'index.html'].includes(item.name.toLowerCase())
+    );
+
+    const parsedTalks = validItems
+      .map(parseTalkEntry)
+      .sort((a, b) => b.sortKey.localeCompare(a.sortKey) || b.title.localeCompare(a.title))
+      .slice(0, 2);
+
+    if (parsedTalks.length === 0) {
+      container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem;">No talks found.</p>';
+      return;
+    }
+
+    container.innerHTML = parsedTalks.map(talk => `
+      <div class="pub-card" style="padding: 16px 18px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; background: #ffffff; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;">
+          ${talk.date ? `<span class="resource-tag" style="background: var(--blue-soft); color: var(--blue-primary); font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;">${escapeHTML(talk.date)}</span>` : ''}
+        </div>
+        <h3 style="font-size: 1.02rem; font-weight: 700; color: var(--blue-dark); margin: 0; line-height: 1.5;">
+          <a href="${escapeHTML(talk.url)}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
+            ${escapeHTML(talk.title)}
+          </a>
+        </h3>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.error('Error loading latest talks', err);
+    container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem;">Unable to load latest talks at this time.</p>';
+  }
+}
+
+loadLatestTalks();
+
 
     document.addEventListener('DOMContentLoaded', () => {
       loadLatestPublications();
