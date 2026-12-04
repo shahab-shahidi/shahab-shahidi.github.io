@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Talks | Shahab Shahidi</title>
+  <title>Publications | Shahab Shahidi</title>
   <!-- Google Fonts & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+  
   <style>
     :root {
       --bg-base: #f0f7ff;
@@ -21,16 +21,16 @@
       --blue-primary: #0284c7;
       --blue-dark: #0f172a;
       --blue-soft: #e0f2fe;
-
+      
       --emerald: #059669;
       --emerald-soft: #d1fae5;
-
+      
       --amber: #d97706;
       --amber-soft: #fef3c7;
 
       --text-main: #1e293b;
       --text-muted: #64748b;
-
+      
       --shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 10px 25px -3px rgba(14, 116, 144, 0.08);
     }
@@ -42,7 +42,7 @@
       background-color: var(--bg-base);
       color: var(--text-main);
       line-height: 1.7;
-      background-image:
+      background-image: 
         radial-gradient(circle at 10% 10%, rgba(186, 230, 253, 0.45) 0%, transparent 40%),
         radial-gradient(circle at 90% 40%, rgba(167, 243, 208, 0.35) 0%, transparent 45%);
       background-attachment: fixed;
@@ -77,7 +77,7 @@
       gap: 10px;
     }
     .brand i { color: var(--blue-primary); }
-
+    
     .back-home-btn {
       color: var(--blue-primary);
       text-decoration: none;
@@ -192,6 +192,14 @@
     .pub-title a { color: inherit; text-decoration: none; }
     .pub-title a:hover { color: var(--blue-primary); }
     .pub-authors { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    
+    .author-highlight {
+      color: var(--blue-primary);
+      font-weight: 700;
+      background: var(--blue-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
 
     .pub-meta {
       display: flex;
@@ -283,12 +291,12 @@
   <div class="container">
     <div class="summary-card">
       <div class="page-title">
-        <h1>Talks</h1>
+        <h1>Publications</h1>
       </div>
       <div class="controls">
         <div class="search-box">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="searchInput" placeholder="Filter by title, date, or file...">
+          <input type="text" id="searchInput" placeholder="Filter by title, author, or year...">
         </div>
       </div>
     </div>
@@ -296,7 +304,7 @@
     <div id="pubList" class="pub-list">
       <div class="loader">
         <i class="fa-solid fa-circle-notch"></i>
-        Loading talks...
+        Loading publications...
       </div>
     </div>
   </div>
@@ -306,119 +314,50 @@
   </footer>
 
   <script>
-    const REPO_OWNER = "shahab-shahidi";
-    const REPO_NAME = "Talks";
-    let talksData = [];
+    let publicationsData = [];
 
-    function escapeHTML(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function parseTalkItem(item, folderPath = "") {
-      const rawName = item.name.replace(/\.[^/.]+$/, "");
-      const extMatch = item.name.match(/\.([a-zA-Z0-9]+)$/);
-      const ext = extMatch ? extMatch[1].toUpperCase() : "Presentation";
-
-      const dateMatch = rawName.match(/^(\d{4}(?:[-_./]\d{1,2}(?:[-_./]\d{1,2})?)?)[\s\-_.]*(.*)$/);
-
-      let dateStr = "";
-      let sortKey = "0000-00-00";
-      let cleanTitle = rawName;
-
-      if (dateMatch) {
-        dateStr = dateMatch[1].replace(/[_./]/g, "-");
-        const parts = dateStr.split("-");
-        const y = parts[0];
-        const m = parts[1] ? parts[1].padStart(2, "0") : "00";
-        const d = parts[2] ? parts[2].padStart(2, "0") : "00";
-        sortKey = `${y}-${m}-${d}`;
-        cleanTitle = dateMatch[2] || rawName;
-      }
-
-      cleanTitle = cleanTitle.replace(/[-_]+/g, " ").trim();
-      const url = item.type === "file" && item.download_url ? item.download_url : item.html_url;
-
-      return {
-        title: cleanTitle || rawName,
-        rawName: item.name,
-        folder: folderPath,
-        ext,
-        date: dateStr,
-        sortKey,
-        url
-      };
-    }
-
-    async function fetchTalksRecursive(path = "", depth = 0) {
-      if (depth > 2) return [];
-      const encodedPath = path ? `/${encodeURIComponent(path).replace(/%2F/g, "/")}` : "";
-      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents${encodedPath}`;
-      const res = await fetch(apiUrl);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const entries = await res.json();
-      if (!Array.isArray(entries)) return [];
-
-      const results = [];
-      for (const entry of entries) {
-        if (entry.name.startsWith(".")) continue;
-        const lower = entry.name.toLowerCase();
-        if (["readme.md", "license", "index.html"].includes(lower)) continue;
-
-        if (entry.type === "file") {
-          results.push(parseTalkItem(entry, path));
-        } else if (entry.type === "dir") {
-          const subPath = path ? `${path}/${entry.name}` : entry.name;
-          const subItems = await fetchTalksRecursive(subPath, depth + 1);
-          results.push(...subItems);
-        }
-      }
-      return results;
-    }
-
-    function renderTalks(items) {
+    function renderPublications(items) {
       const container = document.getElementById("pubList");
       if (!items || items.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted);">No talks found.</div>`;
+        container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted);">No publications found.</div>`;
         return;
       }
 
-      container.innerHTML = items.map(item => `
-        <div class="pub-card">
-          <div class="pub-title">
-            <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.title)}</a>
-          </div>
-          <div class="pub-authors">
-            ${escapeHTML(item.rawName)}
-          </div>
-          <div class="pub-meta">
-            <span class="pub-journal">${escapeHTML(item.folder ? `${item.folder} / ${item.ext}` : item.ext)}</span>
-            ${item.date ? `<span class="pub-year"><i class="fa-regular fa-calendar"></i> ${escapeHTML(item.date)}</span>` : ""}
+      container.innerHTML = items.map(item => {
+        const formattedAuthors = (item.authors || "").replace(/Shahab Shahidi/g, '<span class="author-highlight">Shahab Shahidi</span>');
+        const doiHref = item.doi ? (item.doi.startsWith("http") ? item.doi : `https://doi.org/${item.doi}`) : null;
 
-            <div class="pub-links">
-              <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="pub-link-btn">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
-              </a>
+        return `
+          <div class="pub-card">
+            <div class="pub-title">
+              <a href="${item.url}" target="_blank">${item.title}</a>
+            </div>
+            <div class="pub-authors">
+              ${formattedAuthors}
+            </div>
+            <div class="pub-meta">
+              <span class="pub-journal">${item.journal || 'Preprint'}</span>
+              ${item.year ? `<span class="pub-year"><i class="fa-regular fa-calendar"></i> ${item.year}</span>` : ''}
+              
+              <div class="pub-links">
+                ${doiHref ? `<a href="${doiHref}" target="_blank" class="pub-link-btn"><i class="fa-solid fa-link"></i> DOI</a>` : ''}
+                <a href="${item.url}" target="_blank" class="pub-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> arXiv</a>
+              </div>
             </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
-    async function loadTalks() {
+    async function loadPublications() {
       try {
-        const items = await fetchTalksRecursive();
-        items.sort((a, b) => b.sortKey.localeCompare(a.sortKey) || a.title.localeCompare(b.title));
-        talksData = items;
-        renderTalks(talksData);
+        const response = await fetch("all_papers.json");
+        publicationsData = await response.json();
+        renderPublications(publicationsData);
       } catch (err) {
         document.getElementById("pubList").innerHTML = `
           <div style="text-align:center; padding:40px; color:var(--text-muted);">
-            Unable to load talks from GitHub repository. Please check back shortly or visit <a href="https://github.com/shahab-shahidi/Talks" target="_blank" rel="noopener noreferrer" style="color:var(--blue-primary);">GitHub</a>.
+            Unable to load publications file (all_papers.json). Please check back shortly or visit <a href="https://arxiv.org" target="_blank" style="color:var(--blue-primary);">arXiv</a>.
           </div>
         `;
       }
@@ -426,17 +365,17 @@
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       const query = e.target.value.toLowerCase().trim();
-      const filtered = talksData.filter(item => {
-        const title = item.title.toLowerCase();
-        const date = item.date.toLowerCase();
-        const rawName = item.rawName.toLowerCase();
-        const folder = item.folder.toLowerCase();
-        return title.includes(query) || date.includes(query) || rawName.includes(query) || folder.includes(query);
+      const filtered = publicationsData.filter(item => {
+        const title = (item.title || "").toLowerCase();
+        const authors = (item.authors || "").toLowerCase();
+        const year = (item.year || "").toLowerCase();
+        return title.includes(query) || authors.includes(query) || year.includes(query);
       });
-      renderTalks(filtered);
+      renderPublications(filtered);
     });
 
-    loadTalks();
+    loadPublications();
   </script>
 </body>
 </html>
+
