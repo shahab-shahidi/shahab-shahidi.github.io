@@ -205,7 +205,7 @@
       gap: 16px;
     }
 
-    .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
     .file-item {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -213,10 +213,11 @@
       padding: 14px 16px;
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px;
+      min-width: 0;
       transition: all 0.2s;
     }
     .file-item:hover { border-color: var(--blue-primary); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .file-info { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+    .file-info { display: flex; align-items: center; gap: 12px; overflow: hidden; min-width: 0; flex: 1; }
     .file-info i { font-size: 1.25rem; color: var(--blue-primary); flex-shrink: 0; }
     .file-name {
       font-size: 0.92rem; font-weight: 600; color: var(--text-main);
