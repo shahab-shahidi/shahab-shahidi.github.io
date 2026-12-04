@@ -55,6 +55,27 @@
     }
     .brand i { color: var(--blue-primary); }
 
+    .back-home-btn {
+      color: var(--blue-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f7ff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .back-home-btn:hover {
+      background: var(--blue-primary);
+      color: #ffffff;
+      border-color: var(--blue-primary);
+    }
+
     .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
     
     .page-header { margin-bottom: 40px; text-align: center; }
@@ -184,7 +205,7 @@
       gap: 16px;
     }
 
-    .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
     .file-item {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -192,10 +213,11 @@
       padding: 14px 16px;
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px;
+      min-width: 0;
       transition: all 0.2s;
     }
     .file-item:hover { border-color: var(--blue-primary); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .file-info { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+    .file-info { display: flex; align-items: center; gap: 12px; overflow: hidden; min-width: 0; flex: 1; }
     .file-info i { font-size: 1.25rem; color: var(--blue-primary); flex-shrink: 0; }
     .file-name {
       font-size: 0.92rem; font-weight: 600; color: var(--text-main);
@@ -223,8 +245,9 @@
         <i class="fa-solid fa-atom"></i>
         <span>Shahab Shahidi</span>
       </a>
-      <a href="index.html" style="text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--blue-primary);">
-        <i class="fa-solid fa-arrow-left"></i> Back to Profile
+      <a href="index.html" class="back-home-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Home</span>
       </a>
     </div>
   </nav>
