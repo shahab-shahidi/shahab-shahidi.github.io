@@ -65,6 +65,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
     .brand {
       font-size: 1.2rem;
@@ -76,15 +77,27 @@
       gap: 10px;
     }
     .brand i { color: var(--blue-primary); }
-    .nav-links { display: flex; gap: 24px; align-items: center; }
-    .nav-links a {
-      color: var(--text-muted);
+    
+    .back-home-btn {
+      color: var(--blue-primary);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f7ff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s;
+      white-space: nowrap;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--blue-primary); }
+    .back-home-btn:hover {
+      background: var(--blue-primary);
+      color: #ffffff;
+      border-color: var(--blue-primary);
+    }
 
     .container {
       max-width: 1400px;
@@ -121,8 +134,8 @@
       letter-spacing: -0.02em;
     }
 
-    .controls { display: flex; gap: 14px; align-items: center; }
-    .search-box { position: relative; }
+    .controls { display: flex; gap: 14px; align-items: center; max-width: 100%; }
+    .search-box { position: relative; width: 100%; }
     .search-box input {
       padding: 10px 16px 10px 38px;
       border: 1px solid var(--border-subtle);
@@ -130,6 +143,7 @@
       background: var(--card-alt);
       font-size: 0.9rem;
       width: 280px;
+      max-width: 100%;
       color: var(--text-main);
       outline: none;
       transition: border 0.2s;
@@ -169,6 +183,7 @@
       font-weight: 700;
       color: var(--blue-dark);
       line-height: 1.45;
+      overflow-wrap: anywhere;
     }
     .pub-title a { color: inherit; text-decoration: none; }
     .pub-title a:hover { color: var(--blue-primary); }
@@ -186,7 +201,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       margin-top: 4px;
       font-size: 0.84rem;
     }
@@ -197,13 +212,20 @@
       background: var(--emerald-soft);
       padding: 3px 10px;
       border-radius: 6px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
     .pub-year {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       color: var(--amber);
     }
-    .pub-links { margin-left: auto; display: flex; gap: 10px; }
+    .pub-links {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .pub-link-btn {
       color: var(--blue-primary);
       text-decoration: none;
@@ -217,6 +239,7 @@
       border-radius: 6px;
       border: 1px solid var(--border-subtle);
       transition: all 0.2s;
+      white-space: nowrap;
     }
     .pub-link-btn:hover {
       background: var(--blue-primary);
@@ -236,6 +259,14 @@
       font-size: 0.9rem;
       color: var(--text-muted);
     }
+
+    @media (max-width: 640px) {
+      .summary-card { padding: 24px 20px; }
+      .page-title h1 { font-size: 1.75rem; }
+      .controls, .search-box, .search-box input { width: 100%; }
+      .pub-card { padding: 18px; }
+      .pub-links { margin-left: 0; width: 100%; margin-top: 4px; }
+    }
   </style>
 </head>
 <body>
@@ -246,12 +277,10 @@
         <i class="fa-solid fa-atom"></i>
         <span>Shahab Shahidi</span>
       </a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="publications.html" class="active">Publications</a>
-        <a href="index.html#codes">Codes</a>
-        <a href="index.html#teaching">Teaching</a>
-      </div>
+      <a href="index.html" class="back-home-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Home</span>
+      </a>
     </div>
   </nav>
 
@@ -292,6 +321,7 @@
 
       container.innerHTML = items.map(item => {
         const formattedAuthors = (item.authors || "").replace(/Shahab Shahidi/g, '<span class="author-highlight">Shahab Shahidi</span>');
+        const doiHref = item.doi ? (item.doi.startsWith("http") ? item.doi : `https://doi.org/${item.doi}`) : null;
 
         return `
           <div class="pub-card">
@@ -306,7 +336,7 @@
               ${item.year ? `<span class="pub-year"><i class="fa-regular fa-calendar"></i> ${item.year}</span>` : ''}
               
               <div class="pub-links">
-                ${item.doi ? `<a href="https://doi.org/${item.doi}" target="_blank" class="pub-link-btn"><i class="fa-solid fa-link"></i> DOI</a>` : ''}
+                ${doiHref ? `<a href="${doiHref}" target="_blank" class="pub-link-btn"><i class="fa-solid fa-link"></i> DOI</a>` : ''}
                 <a href="${item.url}" target="_blank" class="pub-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> arXiv</a>
               </div>
             </div>
