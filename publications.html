@@ -163,7 +163,7 @@
 
     .pub-list { display: flex; flex-direction: column; gap: 16px; }
     .pub-card {
-      background: var(--card-bg);
+      background: linear-gradient(135deg, #ffffff 0%, #f4f9ff 65%, #eaf5ff 100%);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 22px 26px;
@@ -173,7 +173,11 @@
       flex-direction: column;
       gap: 8px;
     }
+    .pub-card:nth-child(even) {
+      background: linear-gradient(135deg, #ffffff 0%, #f4fbf9 65%, #eafaf4 100%);
+    }
     .pub-card:hover {
+      background: linear-gradient(135deg, #ffffff 0%, #eef7ff 50%, #e0f2fe 100%);
       border-color: var(--blue-primary);
       box-shadow: var(--shadow-md);
       transform: translateY(-2px);
@@ -234,7 +238,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: #f0f7ff;
+      background: rgba(255, 255, 255, 0.85);
       padding: 4px 10px;
       border-radius: 6px;
       border: 1px solid var(--border-subtle);
