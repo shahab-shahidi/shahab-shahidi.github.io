@@ -1,1 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabdil | Android Application</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --folder: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background-color: var(--primary);
+      color: #ffffff;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .error {
+      color: #dc2626;
+      font-size: 0.95rem;
+    }
+
+    .tree details {
+      margin-left: 1rem;
+      margin-top: 0.35rem;
+    }
+
+    .tree > details {
+      margin-left: 0;
+    }
+
+    .tree summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    .tree summary:hover {
+      background-color: #f1f5f9;
+    }
+
+    .tree summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .folder-icon {
+      color: var(--folder);
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-left: 1.25rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .file-item:hover {
+      background-color: #f8fafc;
+    }
+
+    .file-name {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .file-name:hover {
+      color: var(--primary);
+    }
+
+    .file-meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Tabdil</h1>
+        <p>Repository files and releases for the Tabdil Android application.</p>
+      </div>
+      <a id="repo-link" class="btn" href="#" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-github"></i>
+        View on GitHub
+      </a>
+    </header>
+
+    <main class="card">
+      <div id="file-tree" class="tree">
+        <div class="status">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          Loading repository files...
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const GITHUB_USER = "YOUR_GITHUB_USERNAME";
+    const REPO_NAME = "Tabdil";
+    const BRANCH = "main";
+
+    const repoUrl = `https://github.com/${GITHUB_USER}/${REPO_NAME}`;
+    document.getElementById("repo-link").href = repoUrl;
+
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function buildTree(items) {
+      const root = { folders: {}, files: [] };
+
+      for (const item of items) {
+        const parts = item.path.split("/");
+        let current = root;
+
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i];
+          const isLast = i === parts.length - 1;
+
+          if (isLast && item.type === "blob") {
+            current.files.push({
+              name: part,
+              path: item.path,
+              size: item.size
+            });
+          } else {
+            if (!current.folders[part]) {
+              current.folders[part] = { folders: {}, files: [] };
+            }
+            current = current.folders[part];
+          }
+        }
+      }
+
+      return root;
+    }
+
+    function renderTree(node, isRoot = false) {
+      const fragment = document.createDocumentFragment();
+
+      const folderNames = Object.keys(node.folders).sort((a, b) => a.localeCompare(b));
+      for (const folderName of folderNames) {
+        const details = document.createElement("details");
+        if (isRoot) details.open = false;
+
+        const summary = document.createElement("summary");
+        summary.innerHTML = `<i class="fa-solid fa-folder folder-icon"></i> <span>${folderName}</span>`;
+        details.appendChild(summary);
+
+        details.appendChild(renderTree(node.folders[folderName], false));
+        fragment.appendChild(details);
+      }
+
+      const sortedFiles = [...node.files].sort((a, b) => a.name.localeCompare(b.name));
+      for (const file of sortedFiles) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "file-item";
+
+        const fileUrl = `https://github.com/${GITHUB_USER}/${REPO_NAME}/blob/${BRANCH}/${file.path}`;
+        const iconClass = file.name.endsWith(".apk")
+          ? "fa-brands fa-android"
+          : "fa-regular fa-file-lines";
+
+        fileDiv.innerHTML = `
+          <a class="file-name" href="${fileUrl}" target="_blank" rel="noopener noreferrer">
+            <i class="${iconClass}"></i>
+            <span>${file.name}</span>
+          </a>
+          <span class="file-meta">${formatSize(file.size)}</span>
+        `;
+
+        fragment.appendChild(fileDiv);
+      }
+
+      return fragment;
+    }
+
+    async function loadRepositoryTree() {
+      const container = document.getElementById("file-tree");
+      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/git/trees/${BRANCH}?recursive=1`;
+
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+          throw new Error(`GitHub API error (${response.status})`);
+        }
+
+        const data = await response.json();
+        if (!data.tree || data.tree.length === 0) {
+          container.innerHTML = `<p class="status">No files found in this repository.</p>`;
+          return;
+        }
+
+        const treeData = buildTree(data.tree);
+        container.innerHTML = "";
+        container.appendChild(renderTree(treeData, true));
+      } catch (error) {
+        container.innerHTML = `<p class="error">Failed to load repository files. ${error.message}</p>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadRepositoryTree);
+  </script>
+</body>
+</html>
 
