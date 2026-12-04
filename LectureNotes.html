@@ -55,6 +55,27 @@
     }
     .brand i { color: var(--blue-primary); }
 
+    .back-home-btn {
+      color: var(--blue-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f7ff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .back-home-btn:hover {
+      background: var(--blue-primary);
+      color: #ffffff;
+      border-color: var(--blue-primary);
+    }
+
     .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
     
     .page-header { margin-bottom: 40px; text-align: center; }
@@ -180,8 +201,9 @@
         <i class="fa-solid fa-atom"></i>
         <span>Shahab Shahidi</span>
       </a>
-      <a href="index.html" style="text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--blue-primary);">
-        <i class="fa-solid fa-arrow-left"></i> Back to Profile
+      <a href="index.html" class="back-home-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Home</span>
       </a>
     </div>
   </nav>
