@@ -1,1 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talks &amp; Presentations | Shahab Shahidi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --blue-primary: #1d4ed8;
+      --blue-dark: #0f172a;
+      --blue-mid: #1e40af;
+      --blue-soft: #eff6ff;
+      --bg-page: #f8fafc;
+      --bg-soft: #f1f5f9;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+      color: #ffffff;
+      padding: 28px 20px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .site-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .site-subtitle {
+      color: #dbeafe;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 28px auto 56px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-blue {
+      background-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background-color: var(--blue-mid);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 14px;
+      background-color: var(--bg-soft);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 380px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background-color: #ffffff;
+      color: var(--text-main);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .year-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .year-btn {
+      background-color: #ffffff;
+      color: var(--text-muted);
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .year-btn:hover {
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+    }
+
+    .year-btn.active {
+      background-color: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .talks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .talk-card {
+      padding: 16px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background-color: #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .talk-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #bfdbfe;
+    }
+
+    .talk-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-date {
+      background-color: var(--blue-soft);
+      color: var(--blue-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-folder {
+      background-color: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-ext {
+      background-color: #f8fafc;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .talk-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .talk-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .talk-title a:hover {
+      color: var(--blue-primary);
+      text-decoration: underline;
+    }
+
+    .talk-filename {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .status-msg {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .site-footer {
+      max-width: 1040px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1 class="site-title">Shahab Shahidi</h1>
+          <p class="site-subtitle">Theoretical Physics, Cosmology &amp; Data Science</p>
+        </div>
+        <a href="index.html" class="btn btn-blue">
+          <i class="fa-solid fa-house"></i>
+          Home
+        </a>
+      </div>
+      <nav class="nav-bar" aria-label="Primary Navigation">
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#research" class="nav-link">Research</a>
+        <a href="publications.html" class="nav-link">Publications</a>
+        <a href="Codes.html" class="nav-link">Codes</a>
+        <a href="AndroidApps.html" class="nav-link">Apps</a>
+        <a href="LectureNotes.html" class="nav-link">Teaching</a>
+        <a href="Talks.html" class="nav-link active">Talks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="all-talks">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-chalkboard-user" style="color: var(--blue-primary);"></i>
+          All Talks &amp; Presentations
+        </h2>
+        <span id="talksCountBadge" class="badge-date">Loading...</span>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="search"
+            id="talkSearchInput"
+            class="search-input"
+            placeholder="Search talks by title, date, or topic..."
+            aria-label="Search talks"
+          />
+        </div>
+        <div id="yearFilters" class="year-filters" aria-label="Filter by year"></div>
+      </div>
+
+      <div id="allTalksList" class="talks-list">
+        <div class="status-msg">Loading presentations from repository...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Shahab Shahidi &mdash; Talks &amp; Presentations Archive</p>
+  </footer>
+
+  <script>
+    const REPO_OWNER = 'shahab-shahidi';
+    const REPO_NAME = 'Talks';
+    const CACHE_KEY = 'shahab_talks_archive_v1';
+    const CACHE_TTL_MS = 15 * 60 * 1000;
+
+    let allTalks = [];
+    let selectedYear = 'ALL';
+    let searchQuery = '';
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function parseTalkEntry(item, folderPath = '') {
+      const rawName = item.name.replace(/\.[^/.]+$/, '');
+      const extMatch = item.name.match(/\.([a-zA-Z0-9]+)$/);
+      const ext = extMatch ? extMatch[1].toLowerCase() : '';
+
+      const dateMatch = rawName.match(/^(\d{4}(?:[-_./]\d{1,2}(?:[-_./]\d{1,2})?)?)[\s\-_.]*(.*)$/);
+
+      let dateStr = '';
+      let yearStr = 'Other';
+      let sortKey = '0000-00-00';
+      let cleanTitle = rawName;
+
+      if (dateMatch) {
+        dateStr = dateMatch[1].replace(/[_./]/g, '-');
+        const parts = dateStr.split('-');
+        const y = parts[0];
+        const m = parts[1] ? parts[1].padStart(2, '0') : '00';
+        const d = parts[2] ? parts[2].padStart(2, '0') : '00';
+        yearStr = y;
+        sortKey = `${y}-${m}-${d}`;
+        cleanTitle = dateMatch[2] || rawName;
+      }
+
+      cleanTitle = cleanTitle.replace(/[-_]+/g, ' ').trim();
+      const viewUrl = item.type === 'file' && item.download_url ? item.download_url : item.html_url;
+
+      return {
+        id: item.sha || `${folderPath}/${item.name}`,
+        title: cleanTitle || rawName,
+        rawName: item.name,
+        folder: folderPath,
+        ext,
+        date: dateStr,
+        year: yearStr,
+        sortKey,
+        url: viewUrl
+      };
+    }
+
+    async function fetchRepoContentsRecursive(path = '', depth = 0) {
+      if (depth > 2) return [];
+      const encodedPath = path ? `/${encodeURIComponent(path).replace(/%2F/g, '/')}` : '';
+      const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents${encodedPath}`;
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`GitHub API error: ${res.status}`);
+      }
+      const entries = await res.json();
+      if (!Array.isArray(entries)) return [];
+
+      const collected = [];
+      for (const entry of entries) {
+        if (entry.name.startsWith('.')) continue;
+        const lower = entry.name.toLowerCase();
+        if (['readme.md', 'license', 'index.html'].includes(lower)) continue;
+
+        if (entry.type === 'file') {
+          collected.push(parseTalkEntry(entry, path));
+        } else if (entry.type === 'dir') {
+          const subPath = path ? `${path}/${entry.name}` : entry.name;
+          const subItems = await fetchRepoContentsRecursive(subPath, depth + 1);
+          collected.push(...subItems);
+        }
+      }
+      return collected;
+    }
+
+    function renderYearFilters(talks) {
+      const container = document.getElementById('yearFilters');
+      if (!container) return;
+
+      const years = Array.from(
+        new Set(talks.map(t => t.year).filter(y => /^\d{4}$/.test(y)))
+      ).sort((a, b) => b.localeCompare(a));
+
+      const hasOther = talks.some(t => !/^\d{4}$/.test(t.year));
+      const buttons = ['ALL', ...years, ...(hasOther ? ['Other'] : [])];
+
+      container.innerHTML = buttons.map(yr => {
+        const label = yr === 'ALL' ? 'All Years' : yr;
+        const activeClass = selectedYear === yr ? 'active' : '';
+        return `<button type="button" class="year-btn ${activeClass}" data-year="${escapeHTML(yr)}">${escapeHTML(label)}</button>`;
+      }).join('');
+
+      container.querySelectorAll('.year-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedYear = btn.getAttribute('data-year') || 'ALL';
+          renderYearFilters(allTalks);
+          renderTalks();
+        });
+      });
+    }
+
+    function renderTalks() {
+      const listEl = document.getElementById('allTalksList');
+      const countEl = document.getElementById('talksCountBadge');
+      if (!listEl) return;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = allTalks.filter(talk => {
+        const yearMatch = selectedYear === 'ALL' || talk.year === selectedYear;
+        if (!yearMatch) return false;
+        if (!q) return true;
+        return (
+          talk.title.toLowerCase().includes(q) ||
+          talk.date.toLowerCase().includes(q) ||
+          talk.rawName.toLowerCase().includes(q) ||
+          talk.folder.toLowerCase().includes(q)
+        );
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'Talk' : 'Talks'}`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="status-msg">No talks match your current filter.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(talk => `
+        <article class="talk-card">
+          <div class="talk-meta">
+            ${talk.date ? `<span class="badge-date">${escapeHTML(talk.date)}</span>` : ''}
+            ${talk.folder ? `<span class="badge-folder"><i class="fa-regular fa-folder"></i> ${escapeHTML(talk.folder)}</span>` : ''}
+            ${talk.ext ? `<span class="badge-ext">${escapeHTML(talk.ext)}</span>` : ''}
+          </div>
+          <h3 class="talk-title">
+            <a href="${escapeHTML(talk.url)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHTML(talk.title)}
+            </a>
+          </h3>
+          <p class="talk-filename">${escapeHTML(talk.rawName)}</p>
+        </article>
+      `).join('');
+    }
+
+    async function initTalksArchive() {
+      const listEl = document.getElementById('allTalksList');
+      try {
+        const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && Array.isArray(cached.items) && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+            allTalks = cached.items;
+            renderYearFilters(allTalks);
+            renderTalks();
+            return;
+          }
+        }
+
+        const items = await fetchRepoContentsRecursive();
+        items.sort((a, b) => b.sortKey.localeCompare(a.sortKey) || a.title.localeCompare(b.title));
+
+        allTalks = items;
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), items }));
+
+        renderYearFilters(allTalks);
+        renderTalks();
+      } catch (err) {
+        console.error('Failed to load talks archive:', err);
+        if (listEl) {
+          listEl.innerHTML = '<div class="status-msg">Unable to load presentations at this moment. Please try again later.</div>';
+        }
+      }
+    }
+
+    document.getElementById('talkSearchInput')?.addEventListener('input', (e) => {
+      searchQuery = e.target.value || '';
+      renderTalks();
+    });
+
+    initTalksArchive();
+  </script>
+</body>
+</html>
 
