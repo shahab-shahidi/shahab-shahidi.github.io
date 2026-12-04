@@ -999,10 +999,10 @@
         </a>
       </div>
 
-      <div id="latestTalksList" class="pub-list" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 0;">
-        <div class="pub-item" style="padding: 16px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; background: var(--bg-soft, #f8fafc);">
+      <div id="latestTalksList">
+        <article class="pub-mini-card">
           <div style="color: var(--text-muted); font-size: 0.92rem;">Loading latest talks...</div>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -1237,16 +1237,16 @@ async function loadLatestTalks() {
     }
 
     container.innerHTML = parsedTalks.map(talk => `
-      <div class="pub-card" style="padding: 16px 18px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; background: #ffffff; transition: transform 0.2s ease, box-shadow 0.2s ease;">
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;">
+      <article class="pub-mini-card">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           ${talk.date ? `<span class="resource-tag" style="background: var(--blue-soft); color: var(--blue-primary); font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;">${escapeHTML(talk.date)}</span>` : ''}
         </div>
-        <h3 style="font-size: 1.02rem; font-weight: 700; color: var(--blue-dark); margin: 0; line-height: 1.5;">
+        <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--blue-dark); margin: 0; line-height: 1.45;">
           <a href="${escapeHTML(talk.url)}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
             ${escapeHTML(talk.title)}
           </a>
         </h3>
-      </div>
+      </article>
     `).join('');
   } catch (err) {
     console.error('Error loading latest talks', err);
