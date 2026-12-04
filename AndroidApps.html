@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tabdil | Android Application</title>
+  <title>Android Applications | Shahab Shahidi</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     :root {
@@ -32,7 +32,7 @@
     }
 
     .container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -62,10 +62,10 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.55rem 1rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 8px;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       background-color: var(--primary);
       color: #ffffff;
@@ -76,6 +76,12 @@
       background-color: var(--primary-hover);
     }
 
+    .apps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -84,9 +90,31 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .card-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
     .status {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -94,7 +122,7 @@
 
     .error {
       color: #dc2626;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .tree details {
@@ -115,7 +143,7 @@
       padding: 0.35rem 0.5rem;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       user-select: none;
     }
 
@@ -139,7 +167,7 @@
       margin-left: 1.25rem;
       padding: 0.35rem 0.5rem;
       border-radius: 6px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .file-item:hover {
@@ -170,32 +198,28 @@
   <div class="container">
     <header>
       <div>
-        <h1>Tabdil</h1>
-        <p>Repository files and releases for the Tabdil Android application.</p>
+        <h1>Android Applications</h1>
+        <p>Source repositories, releases, and files for Android applications.</p>
       </div>
-      <a id="repo-link" class="btn" href="#" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-github"></i>
-        View on GitHub
+      <a class="btn" href="main.html">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
       </a>
     </header>
 
-    <main class="card">
-      <div id="file-tree" class="tree">
-        <div class="status">
-          <i class="fa-solid fa-spinner fa-spin"></i>
-          Loading repository files...
-        </div>
-      </div>
-    </main>
+    <main id="apps-container" class="apps-grid"></main>
   </div>
 
   <script>
-    const GITHUB_USER = "YOUR_GITHUB_USERNAME";
-    const REPO_NAME = "Tabdil";
-    const BRANCH = "main";
-
-    const repoUrl = `https://github.com/${GITHUB_USER}/${REPO_NAME}`;
-    document.getElementById("repo-link").href = repoUrl;
+    const APPS = [
+      {
+        name: "Tabdil",
+        description: "Repository files and releases for the Tabdil Android application.",
+        owner: "YOUR_GITHUB_USERNAME",
+        repo: "Tabdil",
+        branch: "main"
+      }
+    ];
 
     function formatSize(bytes) {
       if (!bytes) return "";
@@ -233,7 +257,7 @@
       return root;
     }
 
-    function renderTree(node, isRoot = false) {
+    function renderTree(node, app, isRoot = false) {
       const fragment = document.createDocumentFragment();
 
       const folderNames = Object.keys(node.folders).sort((a, b) => a.localeCompare(b));
@@ -245,7 +269,7 @@
         summary.innerHTML = `<i class="fa-solid fa-folder folder-icon"></i> <span>${folderName}</span>`;
         details.appendChild(summary);
 
-        details.appendChild(renderTree(node.folders[folderName], false));
+        details.appendChild(renderTree(node.folders[folderName], app, false));
         fragment.appendChild(details);
       }
 
@@ -254,7 +278,7 @@
         const fileDiv = document.createElement("div");
         fileDiv.className = "file-item";
 
-        const fileUrl = `https://github.com/${GITHUB_USER}/${REPO_NAME}/blob/${BRANCH}/${file.path}`;
+        const fileUrl = `https://github.com/${app.owner}/${app.repo}/blob/${app.branch}/${file.path}`;
         const iconClass = file.name.endsWith(".apk")
           ? "fa-brands fa-android"
           : "fa-regular fa-file-lines";
@@ -273,9 +297,8 @@
       return fragment;
     }
 
-    async function loadRepositoryTree() {
-      const container = document.getElementById("file-tree");
-      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/git/trees/${BRANCH}?recursive=1`;
+    async function loadAppRepo(app, treeContainer) {
+      const apiUrl = `https://api.github.com/repos/${app.owner}/${app.repo}/git/trees/${app.branch}?recursive=1`;
 
       try {
         const response = await fetch(apiUrl);
@@ -285,20 +308,53 @@
 
         const data = await response.json();
         if (!data.tree || data.tree.length === 0) {
-          container.innerHTML = `<p class="status">No files found in this repository.</p>`;
+          treeContainer.innerHTML = `<p class="status">No files found in this repository.</p>`;
           return;
         }
 
         const treeData = buildTree(data.tree);
-        container.innerHTML = "";
-        container.appendChild(renderTree(treeData, true));
+        treeContainer.innerHTML = "";
+        treeContainer.appendChild(renderTree(treeData, app, true));
       } catch (error) {
-        container.innerHTML = `<p class="error">Failed to load repository files. ${error.message}</p>`;
+        treeContainer.innerHTML = `<p class="error">Failed to load repository files. ${error.message}</p>`;
       }
     }
 
-    document.addEventListener("DOMContentLoaded", loadRepositoryTree);
+    function initApps() {
+      const container = document.getElementById("apps-container");
+
+      for (const app of APPS) {
+        const card = document.createElement("section");
+        card.className = "card";
+
+        const repoUrl = `https://github.com/${app.owner}/${app.repo}`;
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <h2>${app.name}</h2>
+              <p>${app.description}</p>
+            </div>
+            <a class="btn" href="${repoUrl}" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github"></i>
+              Repository
+            </a>
+          </div>
+          <div class="tree">
+            <div class="status">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              Loading repository files...
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+        const treeContainer = card.querySelector(".tree");
+        loadAppRepo(app, treeContainer);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", initApps);
   </script>
 </body>
 </html>
-
