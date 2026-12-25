@@ -336,10 +336,10 @@
       const container = document.getElementById(containerId);
 
       try {
-        let items = [];
         let branch = 'main';
+        let items = [];
 
-        // Fast & unlimited CDN metadata fetch
+        // Attempt retrieval via jsDelivr CDN API
         let res = await fetch(`https://data.jsdelivr.com/v1/packages/gh/shahab-shahidi/${repoName}@main?structure=flat`);
         if (!res.ok) {
           branch = 'master';
@@ -348,20 +348,21 @@
 
         if (res.ok) {
           const data = await res.json();
-          items = (data.files || []).map(f => ({
-            path: f.name.startsWith('/') ? f.name.slice(1) : f.name
+          items = (data.files || []).map(file => ({
+            path: file.name.startsWith('/') ? file.name.slice(1) : file.name
           }));
         } else {
-          // Fallback to GitHub API with clear diagnostics
-          const fbRes = await fetch(`https://api.github.com/repos/shahab-shahidi/${repoName}/git/trees/${branch}?recursive=1`);
-          if (!fbRes.ok) {
-            if (fbRes.status === 403) throw new Error("API rate limit reached. Please reload in a moment.");
-            throw new Error("Unable to retrieve file listing.");
+          // Direct GitHub fallback
+          const treeRes = await fetch(`https://api.github.com/repos/shahab-shahidi/${repoName}/git/trees/${branch}?recursive=1`);
+          if (!treeRes.ok) {
+            if (treeRes.status === 403) throw new Error("API rate limit exceeded. Please try again later.");
+            throw new Error("Failed to fetch repository tree.");
           }
-          const fbData = await fbRes.json();
-          items = (fbData.tree || []).filter(i => i.type === 'blob');
+          const treeData = await treeRes.json();
+          items = (treeData.tree || []).filter(item => item.type === 'blob');
         }
 
+        // Filter for allowed document files and ignore hidden files/folders
         const filteredItems = items.filter(item => {
           const segments = item.path.split('/');
           if (segments.some(seg => seg.startsWith('.'))) return false;
@@ -381,7 +382,6 @@
 
         const tree = buildTree(filteredItems, repoName, branch);
         container.classList.remove('status-msg');
-        container.classList.add('tree-root');
         container.innerHTML = renderNode(tree);
 
       } catch (error) {
@@ -398,6 +398,7 @@
       fetchRepoFiles('AnalyticalMechanics', 'analytical-files');
       fetchRepoFiles('FluidMechanics', 'fluid-files');
     });
+
   </script>
 
 </body>
