@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shahab Shahidi | Associate Professor of Theoretical Physics</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +43,11 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
@@ -55,9 +62,11 @@
     }
 
     nav {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -67,43 +76,231 @@
       max-width: 1400px;
       width: 94%;
       margin: 0 auto;
-      padding: 16px 0;
+      padding: 12px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 20px;
     }
 
     .brand {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--blue-dark);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       white-space: nowrap;
+      letter-spacing: -0.01em;
     }
 
-    .brand i {
-      color: var(--blue-primary);
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--emerald));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
+      align-items: center;
+      gap: 6px;
     }
 
-    .nav-links a {
-      color: var(--text-muted);
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link,
+    .nav-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      color: var(--text-main);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
     }
 
-    .nav-links a:hover {
+    .nav-link i,
+    .nav-dropdown-btn i:first-child {
+      font-size: 0.84rem;
       color: var(--blue-primary);
+      opacity: 0.85;
+    }
+
+    .nav-dropdown-btn .fa-chevron-down {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      margin-left: 2px;
+    }
+
+    .nav-link:hover,
+    .nav-dropdown-btn:hover,
+    .nav-item.open > .nav-dropdown-btn {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+    }
+
+    .nav-item.open > .nav-dropdown-btn .fa-chevron-down,
+    .nav-item:hover > .nav-dropdown-btn .fa-chevron-down {
+      transform: rotate(180deg);
+      color: var(--blue-primary);
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 215px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 14px 32px -6px rgba(15, 23, 42, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+      z-index: 1100;
+    }
+
+    .nav-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 0;
+      right: 0;
+      height: 10px;
+    }
+
+    .nav-item:hover .nav-dropdown,
+    .nav-item.open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-dropdown a i {
+      width: 18px;
+      text-align: center;
+      color: var(--blue-primary);
+      font-size: 0.88rem;
+    }
+
+    .nav-dropdown a:hover {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-alt);
+      color: var(--blue-dark);
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-toggle:hover {
+      background: var(--blue-soft);
+      border-color: var(--border-accent);
+      color: var(--blue-primary);
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: 0 16px 30px -8px rgba(15, 23, 42, 0.12);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 4%;
+        gap: 4px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-link,
+      .nav-dropdown-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px 14px;
+      }
+
+      .nav-dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background: var(--card-alt);
+        border-radius: 10px;
+        margin: 4px 0 6px 14px;
+        padding: 6px;
+        display: none;
+      }
+
+      .nav-item.open .nav-dropdown {
+        display: block;
+      }
+
+      .nav-item:hover .nav-dropdown {
+        display: none;
+      }
+
+      .nav-item.open:hover .nav-dropdown {
+        display: block;
+      }
     }
 
     .container {
@@ -618,24 +815,118 @@
   <nav>
     <div class="nav-container">
       <a href="index.html" class="brand">
-        <i class="fa-solid fa-atom"></i>
+        <span class="brand-icon"><i class="fa-solid fa-atom"></i></span>
         <span>Shahab Shahidi</span>
       </a>
 
-      <div class="nav-links">
-        <a href="index.html#about">About</a>
-        <a href="index.html#research">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="Codes.html">Codes</a>
-        <a href="AndroidApps.html">Apps</a>
-        <a href="LectureNotes.html">Lecture notes</a>
-        <a href="Talks.html">Talks</a>
-        <a href="index.html#book">Book</a>
-        <a href="index.html#academic">Positions</a>
-        <a href="index.html#education">Education</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#about" class="nav-link">
+          <i class="fa-solid fa-user"></i>
+          <span>About</span>
+        </a>
+
+        <div class="nav-item">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+            <span><i class="fa-solid fa-flask"></i> Research</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nav-dropdown">
+            <a href="index.html#research"><i class="fa-solid fa-compass"></i> Research Interests</a>
+            <a href="publications.html"><i class="fa-solid fa-book-open"></i> Publications</a>
+            <a href="index.html#book"><i class="fa-solid fa-book"></i> Book</a>
+            <a href="Talks.html"><i class="fa-solid fa-microphone-lines"></i> Talks</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+            <span><i class="fa-solid fa-laptop-code"></i> Software</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nav-dropdown">
+            <a href="Codes.html"><i class="fa-solid fa-code"></i> Codes</a>
+            <a href="Apps.html"><i class="fa-solid fa-desktop"></i> Desktop Apps</a>
+            <a href="AndroidApps.html"><i class="fa-brands fa-android"></i> Android Apps</a>
+          </div>
+        </div>
+
+        <a href="LectureNotes.html" class="nav-link">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Lecture Notes</span>
+        </a>
+
+        <div class="nav-item">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false">
+            <span><i class="fa-solid fa-graduation-cap"></i> Profile</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="nav-dropdown">
+            <a href="index.html#academic"><i class="fa-solid fa-briefcase"></i> Academic Positions</a>
+            <a href="index.html#education"><i class="fa-solid fa-user-graduate"></i> Education</a>
+            <a href="index.html#awards"><i class="fa-solid fa-award"></i> Awards</a>
+          </div>
+        </div>
       </div>
     </div>
   </nav>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      const dropdownItems = document.querySelectorAll('.nav-item');
+
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('active');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+          navToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+        });
+      }
+
+      dropdownItems.forEach((item) => {
+        const btn = item.querySelector('.nav-dropdown-btn');
+        if (!btn) return;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = item.classList.contains('open');
+          dropdownItems.forEach((other) => {
+            other.classList.remove('open');
+            const otherBtn = other.querySelector('.nav-dropdown-btn');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', () => {
+        dropdownItems.forEach((item) => {
+          item.classList.remove('open');
+          const btn = item.querySelector('.nav-dropdown-btn');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      navLinks?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+          if (navToggle) {
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+          }
+        });
+      });
+    })();
+  </script>
 
   <main class="container">
     <section class="hero" id="about">
@@ -1229,7 +1520,7 @@
       </section>
     </div>
 
-    <section class="award-card">
+    <section class="award-card" id="awards">
       <div class="award-icon">
         <i class="fa-solid fa-award"></i>
       </div>
