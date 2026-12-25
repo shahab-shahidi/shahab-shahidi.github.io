@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,22 +9,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
       --bg-page: #f8fafc;
       --bg-card: #ffffff;
-      --blue-primary: #0284c7;
-      --blue-dark: #0369a1;
-      --blue-light: #f0f9ff;
-      --emerald-primary: #059669;
-      --emerald-soft: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --text-main: #0f172a;
-      --text-muted: #475569;
       --border-card: #e2e8f0;
       --border-subtle: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --blue-primary: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -39,20 +39,17 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header {
-      background: rgba(255, 255, 255, 0.9);
+    nav {
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-card);
       position: sticky;
@@ -61,45 +58,63 @@
     }
 
     .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
       height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--blue-dark);
-      text-decoration: none;
+    }
+
+    .brand i {
+      color: var(--blue-primary);
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--text-muted);
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
       color: var(--blue-primary);
     }
 
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      flex: 1;
+    }
+
     .page-header {
-      padding: 40px 0 20px 0;
+      margin-bottom: 28px;
     }
 
     .page-title {
       font-size: 1.85rem;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .page-desc {
+    .page-subtitle {
       color: var(--text-muted);
       font-size: 0.95rem;
     }
@@ -116,89 +131,103 @@
     .section-header-bar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
+      align-items: flex-start;
+      margin-bottom: 20px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-card);
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .section-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--blue-dark);
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 6px;
+      max-width: 780px;
+      line-height: 1.6;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
       text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
       transition: all 0.15s ease;
+      cursor: pointer;
     }
 
     .btn-emerald-outline {
       background: #ffffff;
-      color: var(--emerald-primary);
-      border-color: var(--emerald-border);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      padding: 7px 15px;
+      font-size: 0.85rem;
     }
 
     .btn-emerald-outline:hover {
       background: var(--emerald-soft);
     }
 
-    .btn-download {
-      background: var(--emerald-primary);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      transition: background 0.15s ease;
+    .release-box {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
     }
 
-    .btn-download:hover {
-      background: #047857;
+    .release-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .release-tag {
-      background: var(--blue-light);
-      color: var(--blue-dark);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      background: var(--emerald-soft);
+      color: #065f46;
       font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--emerald-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .release-date {
+      color: var(--text-muted);
+      font-size: 0.82rem;
     }
 
     .file-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .file-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 18px;
       background: #f8fafc;
       border: 1px solid var(--border-card);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
       transition: border-color 0.15s ease;
     }
 
@@ -209,24 +238,46 @@
     .file-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      overflow: hidden;
     }
 
     .file-info i {
-      font-size: 1.1rem;
       color: var(--blue-primary);
+      font-size: 1rem;
+      flex-shrink: 0;
     }
 
     .file-name {
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
       color: var(--text-main);
+      font-weight: 500;
+      word-break: break-all;
     }
 
-    .file-meta {
-      font-size: 0.8rem;
+    .file-size {
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-left: 6px;
+    }
+
+    .btn-download {
+      background: var(--emerald);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .btn-download:hover {
+      background: #047857;
     }
 
     .status-msg {
@@ -235,40 +286,50 @@
       color: var(--text-muted);
       font-size: 0.95rem;
     }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-card);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav-container">
+  <nav>
+    <div class="nav-container">
       <a href="index.html" class="brand">
         <i class="fa-solid fa-atom"></i>
         <span>Shahab Shahidi</span>
       </a>
-      <nav class="nav-links">
+      <div class="nav-links">
         <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Homepage</a>
-      </nav>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <div class="container">
     <div class="page-header">
       <h1 class="page-title">Desktop Applications</h1>
-      <p class="page-desc">Standalone desktop software packages, tools, and releases.</p>
+      <p class="page-subtitle">Standalone native desktop clients and productivity software.</p>
     </div>
 
     <!-- Peyk Section -->
     <section class="card" id="peyk">
       <div class="section-header-bar">
         <div>
-          <div class="section-title">
-            <i class="fa-solid fa-laptop-code"></i> Peyk
-          </div>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
-            A desktop application for academic workflow and data management.
+          <h2 class="section-title">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            Peyk (پیک)
+          </h2>
+          <p class="section-desc">
+            Modern, fast, private local desktop email client with built-in calendar, multi-calendar observances, 20 themes, 15 languages, and multi-provider AI assistant.
           </p>
         </div>
-        <div class="section-actions">
+        <div>
           <a href="https://github.com/shahab-shahidi/Peyk" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline">
             <i class="fa-brands fa-github"></i> Repository
           </a>
@@ -277,11 +338,15 @@
 
       <div id="peyk-releases">
         <div class="status-msg">
-          <i class="fa-solid fa-circle-notch fa-spin"></i> Loading releases from repository...
+          <i class="fa-solid fa-circle-notch fa-spin"></i> Loading releases from GitHub...
         </div>
       </div>
     </section>
   </div>
+
+  <footer>
+    <p>&copy; 2026 Shahab Shahidi &bull; Associate Professor &bull; Department of Physics, Damghan University</p>
+  </footer>
 
   <script>
     function escapeHTML(str) {
@@ -294,69 +359,111 @@
         .replace(/'/g, '&#039;');
     }
 
-    function formatBytes(bytes, decimals = 2) {
-      if (!+bytes) return '0 Bytes';
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
       const k = 1024;
-      const dm = decimals < 0 ? 0 : decimals;
-      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const sizes = ['B', 'KB', 'MB', 'GB'];
       const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+      return (bytes / Math.pow(k, i)).toFixed(1) + ' ' + sizes[i];
     }
 
-    async function fetchRepoReleases(repoName, containerId) {
+    function getPlatformIcon(fileName) {
+      const lower = fileName.toLowerCase();
+      if (lower.endsWith('.rpm') || lower.endsWith('.deb') || lower.endsWith('.appimage') || lower.endsWith('.flatpak') || lower.endsWith('.tar.gz')) {
+        return 'fa-brands fa-linux';
+      }
+      if (lower.endsWith('.exe') || lower.endsWith('.msi')) {
+        return 'fa-brands fa-windows';
+      }
+      if (lower.endsWith('.dmg') || lower.endsWith('.pkg')) {
+        return 'fa-brands fa-apple';
+      }
+      return 'fa-solid fa-box-archive';
+    }
+
+    async function loadRepoReleases(repoName, containerId) {
       const container = document.getElementById(containerId);
       if (!container) return;
 
       try {
         const response = await fetch(`https://api.github.com/repos/shahab-shahidi/${repoName}/releases`);
-        
-        if (response.status === 403) {
-          throw new Error('API rate limit exceeded. Please try again later.');
-        }
-        if (!response.ok && response.status !== 404) {
-          throw new Error('Could not fetch releases from repository.');
-        }
-
+        if (!response.ok) throw new Error('Failed to fetch releases');
         const releases = await response.json();
 
-        if (Array.isArray(releases) && releases.length > 0) {
-          let html = '';
-          releases.forEach(rel => {
-            const assets = rel.assets || [];
-            html += `
-              <div style="margin-bottom: 24px;">
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-                  <span class="release-tag"><i class="fa-solid fa-tag"></i> ${escapeHTML(rel.tag_name || rel.name)}</span>
-                  <span style="font-size: 0.85rem; color: var(--text-muted);">${new Date(rel.published_at || rel.created_at).toLocaleDateString()}</span>
-                </div>
-                ${rel.body ? `<p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; white-space: pre-line;">${escapeHTML(rel.body)}</p>` : ''}
-                <div class="file-list">
-            `;
+        if (!releases || releases.length === 0) {
+          container.innerHTML = `
+            <div class="status-msg">
+              <p style="margin-bottom: 12px;">No formal release files found yet.</p>
+              <a href="https://github.com/shahab-shahidi/${repoName}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline">
+                <i class="fa-brands fa-github"></i> Visit Repository
+              </a>
+            </div>
+          `;
+          return;
+        }
 
-            if (assets.length > 0) {
-              assets.forEach(asset => {
-                html += `
+        container.innerHTML = releases.map(rel => {
+          const assets = rel.assets || [];
+          const dateStr = rel.published_at ? new Date(rel.published_at).toISOString().split('T')[0] : '';
+          
+          return `
+            <div class="release-box">
+              <div class="release-header">
+                <span class="release-tag">
+                  <i class="fa-solid fa-tag"></i>
+                  ${escapeHTML(rel.tag_name || rel.name)}
+                </span>
+                ${dateStr ? `<span class="release-date"><i class="fa-regular fa-calendar"></i> ${escapeHTML(dateStr)}</span>` : ''}
+              </div>
+
+              ${assets.length > 0 ? `
+                <div class="file-list">
+                  ${assets.map(asset => `
+                    <div class="file-item">
+                      <div class="file-info">
+                        <i class="${getPlatformIcon(asset.name)}"></i>
+                        <span class="file-name">${escapeHTML(asset.name)}</span>
+                        <span class="file-size">(${formatBytes(asset.size)})</span>
+                      </div>
+                      <a href="${escapeHTML(asset.browser_download_url)}" class="btn-download" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-download"></i> Download
+                      </a>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <div class="file-list">
                   <div class="file-item">
                     <div class="file-info">
-                      <i class="fa-solid fa-box-archive"></i>
-                      <div>
-                        <div class="file-name">${escapeHTML(asset.name)}</div>
-                        <div class="file-meta">${formatBytes(asset.size)} &bull; ${asset.download_count} downloads</div>
-                      </div>
+                      <i class="fa-solid fa-file-zipper"></i>
+                      <span class="file-name">Source Code (zip)</span>
                     </div>
-                    <a href="${escapeHTML(asset.browser_download_url)}" class="btn-download" target="_blank" rel="noopener noreferrer">
+                    <a href="${escapeHTML(rel.zipball_url)}" class="btn-download" target="_blank" rel="noopener noreferrer">
                       <i class="fa-solid fa-download"></i> Download
                     </a>
                   </div>
-                `;
-              });
-            } else {
-              html += `
-                <div class="file-item">
-                  <div class="file-info">
-                    <i class="fa-solid fa-file-zipper"></i>
-                    <div>
-                      <div class="file-name">Source Code (zip)</div>
-                    </div>
-                  </div>
-                  <a href="${escapeHTML(rel.zipball_url)}" class="btn-download" ta
+                </div>
+              `}
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        console.warn('Releases fallback:', err);
+        container.innerHTML = `
+          <div class="status-msg">
+            <p style="margin-bottom: 14px;">Direct release packages and source code are accessible directly via GitHub Releases:</p>
+            <a href="https://github.com/shahab-shahidi/${repoName}/releases" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open GitHub Releases
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadRepoReleases('Peyk', 'peyk-releases');
+    });
+  </script>
+</body>
+</html>
