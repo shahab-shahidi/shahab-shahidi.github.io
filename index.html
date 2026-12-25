@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,26 +9,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
       --bg-page: #f8fafc;
       --bg-card: #ffffff;
-      --blue-primary: #0284c7;
-      --blue-dark: #0369a1;
-      --blue-light: #f0f9ff;
-      --blue-soft: #e0f2fe;
-      --blue-border: #bae6fd;
-      --emerald-primary: #059669;
-      --emerald-soft: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --text-main: #0f172a;
-      --text-muted: #475569;
       --border-card: #e2e8f0;
       --border-subtle: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --blue-primary: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -51,13 +50,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header {
+    nav {
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-card);
@@ -67,20 +60,27 @@
     }
 
     .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
       height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--blue-dark);
-      text-decoration: none;
+    }
+
+    .brand i {
+      color: var(--blue-primary);
     }
 
     .nav-links {
@@ -94,7 +94,7 @@
       text-decoration: none;
       color: var(--text-muted);
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       transition: color 0.15s ease;
     }
 
@@ -102,59 +102,72 @@
       color: var(--blue-primary);
     }
 
-    .hero-section {
-      padding: 48px 0 32px 0;
-      background: linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
-      border-bottom: 1px solid var(--border-card);
-    }
-
-    .hero-layout {
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px 64px 24px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 40px;
+      align-items: center;
     }
 
-    .avatar-wrapper {
-      position: relative;
-      flex-shrink: 0;
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .avatar {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #ffffff;
-      box-shadow: var(--shadow-md);
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      width: fit-content;
     }
 
-    .hero-content h1 {
+    .hero h1 {
       font-size: 2.2rem;
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 6px;
       letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
-    .hero-content .subtitle {
-      font-size: 1.1rem;
-      color: var(--blue-dark);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .hero-content .affiliation {
+    .hero-sub {
+      font-size: 1.15rem;
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .hero-affiliation {
       display: flex;
       align-items: center;
       gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
-    .contact-links {
+    .contact-grid {
       display: flex;
       gap: 12px;
+      margin-top: 8px;
       flex-wrap: wrap;
     }
 
@@ -162,51 +175,62 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.15s ease;
       cursor: pointer;
-      border: 1px solid transparent;
     }
 
     .btn-blue {
       background: var(--blue-primary);
       color: #ffffff;
+      border: 1px solid var(--blue-primary);
     }
 
     .btn-blue:hover {
       background: var(--blue-dark);
-      color: #ffffff;
+      border-color: var(--blue-dark);
     }
 
-    .btn-white {
+    .btn-outline {
       background: #ffffff;
-      color: var(--text-main);
-      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
     }
 
-    .btn-white:hover {
-      background: #f1f5f9;
+    .btn-outline:hover {
+      background: #f8fafc;
+      color: var(--text-main);
+      border-color: var(--text-muted);
     }
 
     .btn-emerald-outline {
       background: #ffffff;
-      color: var(--emerald-primary);
-      border-color: var(--emerald-border);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
     }
 
     .btn-emerald-outline:hover {
       background: var(--emerald-soft);
     }
 
-    main {
-      padding: 40px 0;
+    .hero-avatar-wrapper {
       display: flex;
-      flex-direction: column;
-      gap: 36px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-avatar {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      box-shadow: var(--shadow-md);
+      background-color: #e2e8f0;
     }
 
     .card {
@@ -217,13 +241,23 @@
       box-shadow: var(--shadow-sm);
     }
 
+    #research { background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); }
+    #publications { background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%); }
+    #codes { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); }
+    #desktop-apps { background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); }
+    #apps { background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); }
+    #teaching { background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); }
+    #talks { background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); }
+    #academic { background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%); }
+    #education { background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%); }
+
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-card);
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .section-title {
@@ -232,11 +266,96 @@
       color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .section-title i {
-      color: var(--blue-primary);
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .interest-box {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .interest-box:hover {
+      border-color: var(--blue-primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .interest-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .interest-title {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .interest-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .pub-mini-card {
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .pub-mini-card:hover {
+      border-color: var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pub-mini-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      line-height: 1.45;
+    }
+
+    .pub-mini-card h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .pub-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+    }
+
+    .author-highlight {
+      color: var(--text-main);
+      font-weight: 600;
     }
 
     .grid-2 {
@@ -245,223 +364,634 @@
       gap: 20px;
     }
 
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .timeline-period {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--blue-primary);
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    .timeline-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
     .resource-box {
+      background: #ffffff;
       border: 1px solid var(--border-card);
       border-radius: var(--radius-md);
       padding: 24px;
-      background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .resource-box:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+      gap: 16px;
     }
 
     .resource-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      width: fit-content;
     }
 
-    .pub-mini-card {
+    .book-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
       background: #ffffff;
       border: 1px solid var(--border-card);
       border-radius: var(--radius-md);
-      padding: 16px 20px;
-      margin-bottom: 12px;
+      padding: 24px;
+      flex-wrap: wrap;
+    }
+
+    .book-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .award-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+
+    .award-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
     }
 
     footer {
       border-top: 1px solid var(--border-card);
-      padding: 28px 0;
+      padding: 32px 0;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       background: #ffffff;
     }
 
-    @media (max-width: 768px) {
-      .hero-layout {
-        flex-direction: column;
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
         text-align: center;
+        padding: 32px 24px;
       }
-      .affiliation {
+      .hero-content {
+        align-items: center;
+      }
+      .hero-avatar-wrapper {
+        order: -1;
+      }
+      .contact-grid {
         justify-content: center;
       }
-      .contact-links {
-        justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
       }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="container nav-container">
+  <nav>
+    <div class="nav-container">
       <a href="index.html" class="brand">
         <i class="fa-solid fa-atom"></i>
         <span>Shahab Shahidi</span>
       </a>
-      <nav class="nav-links">
+      <div class="nav-links">
         <a href="#about">About</a>
         <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
+        <a href="publications.html">Publications</a>
         <a href="Codes.html">Codes</a>
-        <a href="Apps.html">Apps</a>
+        <a href="Apps.html">Desktop Apps</a>
+        <a href="AndroidApps.html">Apps</a>
         <a href="LectureNotes.html">Lecture notes</a>
         <a href="Talks.html">Talks</a>
         <a href="#book">Book</a>
-        <a href="#positions">Positions</a>
+        <a href="#academic">Positions</a>
         <a href="#education">Education</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="hero-section">
-    <div class="container hero-layout">
-      <div class="avatar-wrapper">
-        <img src="shahab.webp" alt="Shahab Shahidi" class="avatar" onerror="this.src='https://via.placeholder.com/150'">
       </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero" id="about">
       <div class="hero-content">
-        <h1>Shahab Shahidi</h1>
-        <div class="subtitle">Associate Professor of Theoretical Physics</div>
-        <div class="affiliation">
-          <i class="fa-solid fa-building-columns"></i>
-          <span>Department of Physics, Damghan University, Iran</span>
+        <div class="hero-badge">
+          <i class="fa-solid fa-atom"></i>
+          Theoretical Cosmology &amp; Gravitation
         </div>
-        <div class="contact-links">
+        <h1>Shahab Shahidi</h1>
+        <div class="hero-sub">Associate Professor of Theoretical Physics</div>
+        <div class="hero-affiliation">
+          <i class="fa-solid fa-building-columns" style="color: var(--blue-primary);"></i>
+          Department of Physics, Damghan University, Iran
+        </div>
+        <div class="contact-grid">
           <a href="mailto:shahab.shahidi@gmail.com" class="btn btn-blue">
-            <i class="fa-solid fa-envelope"></i> Contact Email
+            <i class="fa-solid fa-envelope"></i>
+            Email
           </a>
-          <a href="https://github.com/shahab-shahidi" target="_blank" rel="noopener noreferrer" class="btn btn-white">
-            <i class="fa-brands fa-github"></i> GitHub
+          <a href="https://scholar.google.com/citations?user=X62Q9eEAAAAJ" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Google Scholar
           </a>
-          <a href="https://scholar.google.com/citations?user=X62Q9eEAAAAJ" target="_blank" rel="noopener noreferrer" class="btn btn-white">
-            <i class="fa-solid fa-graduation-cap"></i> Google Scholar
+          <a href="https://inspirehep.net/authors/1063955" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fa-solid fa-book-journal-whills"></i>
+            INSPIRE-HEP
+          </a>
+          <a href="https://github.com/shahab-shahidi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fa-brands fa-github"></i>
+            GitHub
           </a>
         </div>
       </div>
+      <div class="hero-avatar-wrapper">
+        <img src="shahab.webp" alt="Shahab Shahidi" class="hero-avatar" onerror="this.src='https://via.placeholder.com/170'">
+      </div>
+    </section>
+
+    <section class="card" id="research">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-compass" style="color: var(--blue-primary);"></i>
+          Research Interests
+        </h2>
+      </div>
+      <div class="interests-grid">
+        <div class="interest-box">
+          <div class="interest-icon"><i class="fa-solid fa-infinity"></i></div>
+          <div class="interest-title">Modified Theories of Gravity</div>
+          <div class="interest-desc">Extensions of general relativity, teleparallel gravity, f(R,T) models, and non-metricity frameworks.</div>
+        </div>
+        <div class="interest-box">
+          <div class="interest-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="interest-title">Cosmological Perturbation Theory</div>
+          <div class="interest-desc">Linear and nonlinear perturbations, growth of cosmic structures, and stability analysis.</div>
+        </div>
+        <div class="interest-box">
+          <div class="interest-icon"><i class="fa-solid fa-sun"></i></div>
+          <div class="interest-title">Dark Energy &amp; Late-time Acceleration</div>
+          <div class="interest-desc">Dynamical dark energy mechanisms, quintessence, and phantom fields.</div>
+        </div>
+        <div class="interest-box">
+          <div class="interest-icon"><i class="fa-solid fa-circle-dot"></i></div>
+          <div class="interest-title">Compact Stars &amp; Gravitational Waves</div>
+          <div class="interest-desc">Neutron star structure, equations of state, and gravitational wave signals.</div>
+        </div>
+        <div class="interest-box">
+          <div class="interest-icon"><i class="fa-solid fa-database"></i></div>
+          <div class="interest-title">Observational Constraints</div>
+          <div class="interest-desc">Model parameter constraints using SNIa, BAO, and cosmic chronometers data.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="publications">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-file-lines" style="color: var(--blue-primary);"></i>
+          Recent Publications
+        </h2>
+        <a href="publications.html" class="btn btn-blue" style="padding: 6px 14px; font-size: 0.85rem;">
+          View All Papers
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div id="latestPubList">
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Loading latest publications...</p>
+      </div>
+    </section>
+
+    <section class="card" id="codes">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-code" style="color: var(--blue-primary);"></i>
+          Computational Codes &amp; Packages
+        </h2>
+        <a href="Codes.html" class="btn btn-blue" style="padding: 6px 14px; font-size: 0.85rem;">
+          View All Codes
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div class="resource-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="resource-tag" style="background: #e0f2fe; color: #0369a1;">
+                <i class="fa-brands fa-python"></i>
+                Python
+              </span>
+              <a href="https://github.com/shahab-shahidi/CosmoFit" target="_blank" rel="noopener noreferrer" aria-label="Open CosmoFit repository" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">CosmoFit</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Python package designed for cosmological data fitting and background evolution analysis.</p>
+          </div>
+          <a href="https://github.com/shahab-shahidi/CosmoFit" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 15px; font-size: 0.85rem;">
+            <i class="fa-brands fa-github"></i>
+            Repository
+          </a>
+        </div>
+
+        <div class="resource-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="resource-tag" style="background: #e0f2fe; color: #0369a1;">
+                <i class="fa-solid fa-calculator"></i>
+                Mathematica
+              </span>
+              <a href="https://github.com/shahab-shahidi/CosmoCalc" target="_blank" rel="noopener noreferrer" aria-label="Open CosmoCalc repository" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">CosmoCalc</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Mathematica package for tensor algebra, symbolic derivations, and geometric equations.</p>
+          </div>
+          <a href="https://github.com/shahab-shahidi/CosmoCalc" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 15px; font-size: 0.85rem;">
+            <i class="fa-brands fa-github"></i>
+            Repository
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Applications Section -->
+    <section class="card" id="desktop-apps">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-laptop-code" style="color: var(--blue-primary);"></i>
+          Desktop Applications
+        </h2>
+        <a href="Apps.html" class="btn btn-blue" style="padding: 6px 14px; font-size: 0.85rem;">
+          View All Apps
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div class="resource-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="resource-tag" style="background: var(--emerald-soft); color: #065f46;">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                Desktop Email Client
+              </span>
+              <a href="https://github.com/shahab-shahidi/Peyk" target="_blank" rel="noopener noreferrer" aria-label="Open Peyk repository" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">Peyk (پیک)</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Modern, fast, private local desktop email client with built-in calendar, multi-calendar observances, 20 themes, 15 languages, and multi-provider AI assistant.
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://github.com/shahab-shahidi/Peyk" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 15px; font-size: 0.85rem;">
+              <i class="fa-brands fa-github"></i>
+              Repository
+            </a>
+            <a href="Apps.html" class="btn btn-blue" style="width: fit-content; padding: 7px 15px; font-size: 0.85rem;">
+              <i class="fa-solid fa-download"></i>
+              Download Releases
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="apps">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-mobile-screen-button" style="color: var(--blue-primary);"></i>
+          Android Applications
+        </h2>
+        <a href="https://arimasoft.ir/" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="padding: 6px 14px; font-size: 0.85rem;">
+          View All Android Apps
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="grid-2" style="margin-bottom: 0;">
+        <article class="resource-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="resource-tag" style="background: var(--emerald-soft); color: #065f46;">
+                <i class="fa-brands fa-android"></i>
+                Android App
+              </span>
+              <a href="https://arimasoft.ir/apps/tabdil/" target="_blank" rel="noopener noreferrer" aria-label="Open Tabdil page on ArimaSoft" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">Tabdil</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Convert global calendars (Solar Hijri, Gregorian, Lunar Hijri, Chinese, Zoroastrian, Indian), world time zones, and physical &amp; astronomical units.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="https://arimasoft.ir/apps/tabdil/" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; font-size: 0.85rem; padding: 7px 14px;">
+              <i class="fa-solid fa-globe"></i>
+              App Page
+            </a>
+          </div>
+        </article>
+
+        <article class="resource-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="resource-tag" style="background: var(--emerald-soft); color: #065f46;">
+                <i class="fa-brands fa-android"></i>
+                Android App
+              </span>
+              <a href="https://arimasoft.ir/apps/zarbmaster/" target="_blank" rel="noopener noreferrer" aria-label="Open ZarbMaster page on ArimaSoft" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">ZarbMaster</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Explore ZarbMaster, an Android application, on its dedicated page at ArimaSoft.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a href="https://arimasoft.ir/apps/zarbmaster/" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; font-size: 0.85rem; padding: 7px 14px;">
+              <i class="fa-solid fa-globe"></i>
+              App Page
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="teaching">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-book-open-reader" style="color: var(--emerald);"></i>
+          Lecture Notes
+        </h2>
+        <a href="LectureNotes.html" class="btn btn-blue" style="padding: 6px 14px; font-size: 0.85rem;">
+          View All Lecture Notes
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="grid-2" style="margin-bottom: 0;">
+        <article class="resource-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="resource-tag" style="background: #ecfdf5; color: #047857;">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Lecture Notes
+              </span>
+              <a href="LectureNotes.html" aria-label="View Analytical Mechanics lecture notes" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">Analytical Mechanics</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Lecture notes and course materials for Analytical Mechanics.</p>
+          </div>
+          <a href="https://github.com/shahab-shahidi/LectureNotes" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 15px; font-size: 0.85rem;">
+            <i class="fa-brands fa-github"></i>
+            Repository
+          </a>
+        </article>
+
+        <article class="resource-box">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span class="resource-tag" style="background: #e0f2fe; color: #0369a1;">
+                <i class="fa-solid fa-water"></i>
+                Lecture Notes
+              </span>
+              <a href="LectureNotes.html" aria-label="View Fluid Mechanics lecture notes" style="color: var(--text-muted);">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px;">Fluid Mechanics</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Lecture notes and course materials for Fluid Mechanics.</p>
+          </div>
+          <a href="https://github.com/shahab-shahidi/LectureNotes" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline" style="width: fit-content; padding: 7px 15px; font-size: 0.85rem;">
+            <i class="fa-brands fa-github"></i>
+            Repository
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="talks">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-chalkboard-user" style="color: var(--blue-primary);"></i>
+          Talks &amp; Presentations
+        </h2>
+        <a href="Talks.html" class="btn btn-blue" style="padding: 6px 14px; font-size: 0.85rem;">
+          View All Talks
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div id="latestTalksList">
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Loading latest talks...</p>
+      </div>
+    </section>
+
+    <section class="card" id="book">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-book" style="color: var(--emerald);"></i>
+          Authored Book
+        </h2>
+      </div>
+      <div class="book-card">
+        <div class="book-icon"><i class="fa-solid fa-bookmark"></i></div>
+        <div style="flex: 1;">
+          <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+            <span class="resource-tag" style="background: var(--emerald-soft); color: var(--emerald);">AUTHORED BOOK</span>
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Effects of Baryonic Matter in Cosmology</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Comprehensive study on baryonic matter interactions and their effects on large-scale cosmic structure evolution.</p>
+        </div>
+        <a href="https://taaghche.com/book/18985" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="flex-shrink: 0;">
+          <i class="fa-solid fa-bag-shopping"></i>
+          View on Taaghche
+        </a>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" id="academic">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i class="fa-solid fa-briefcase" style="color: var(--blue-primary);"></i>
+            Academic Positions
+          </h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-period">2020 &ndash; Present</div>
+            <div>
+              <div class="timeline-title">Associate Professor</div>
+              <div class="timeline-sub">Department of Physics, Damghan University</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-period">2015 &ndash; 2020</div>
+            <div>
+              <div class="timeline-title">Assistant Professor</div>
+              <div class="timeline-sub">Department of Physics, Damghan University</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="education">
+        <div class="section-header">
+          <h2 class="section-title">
+            <i class="fa-solid fa-graduation-cap" style="color: var(--amber);"></i>
+            Education History
+          </h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-period">2010 &ndash; 2014</div>
+            <div>
+              <div class="timeline-title">Ph.D. in Theoretical Physics</div>
+              <div class="timeline-sub">Shahid Beheshti University, Tehran, Iran</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-period">2008 &ndash; 2010</div>
+            <div>
+              <div class="timeline-title">M.Sc. in Theoretical Physics</div>
+              <div class="timeline-sub">Shahid Beheshti University, Tehran, Iran</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-period">2004 &ndash; 2008</div>
+            <div>
+              <div class="timeline-title">B.Sc. in Physics</div>
+              <div class="timeline-sub">Damghan University, Damghan, Iran</div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  </div>
 
-  <div class="container">
-    <main>
-      
-      <section class="card" id="about">
-        <div class="section-header">
-          <h2 class="section-title"><i class="fa-solid fa-user"></i> About Me</h2>
+    <section class="card">
+      <div class="award-card">
+        <div class="award-icon"><i class="fa-solid fa-trophy"></i></div>
+        <div>
+          <div style="font-size: 0.85rem; font-weight: 600; color: var(--amber); margin-bottom: 2px;">HONOR &amp; RECOGNITION</div>
+          <div style="font-weight: 700; color: var(--text-main); font-size: 1.05rem;">Gravity Research Foundation (GRF) 2014</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 2px;">Honorable Mention in the annual Essay Competition on Gravitation.</div>
         </div>
-        <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.75;">
-          I am an Associate Professor of Theoretical Physics at Damghan University. My research focuses primarily on theoretical cosmology, modified theories of gravity, cosmological perturbation theory, and dark energy models. I explore physical mechanisms explaining the accelerated expansion of the universe and gravitational interactions on large scales.
-        </p>
-      </section>
-
-      <section class="card" id="codes">
-        <div class="section-header">
-          <h2 class="section-title"><i class="fa-solid fa-code"></i> Computational Codes</h2>
-          <a href="Codes.html" class="btn btn-blue">View All Codes <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-        <div class="grid-2">
-          <article class="resource-box">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                <span class="resource-tag" style="background: var(--blue-light); color: var(--blue-primary);">Python</span>
-                <a href="https://github.com/shahab-shahidi/CosmoFit" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted);"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px;">CosmoFit</h3>
-              <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 20px;">Cosmological parameter estimation and observational data fitting toolkit.</p>
-            </div>
-            <a href="https://github.com/shahab-shahidi/CosmoFit" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline">
-              <i class="fa-brands fa-github"></i> Repository
-            </a>
-          </article>
-
-          <article class="resource-box">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                <span class="resource-tag" style="background: var(--amber-soft); color: #b45309;">Mathematica</span>
-                <a href="https://github.com/shahab-shahidi/CosmoCalc" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted);"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px;">CosmoCalc</h3>
-              <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 20px;">Symbolic calculations and perturbation theory pipelines in modified gravity.</p>
-            </div>
-            <a href="https://github.com/shahab-shahidi/CosmoCalc" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline">
-              <i class="fa-brands fa-github"></i> Repository
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <!-- Desktop Applications Section -->
-      <section class="card" id="desktop-apps">
-        <div class="section-header">
-          <h2 class="section-title"><i class="fa-solid fa-laptop-code"></i> Desktop Applications</h2>
-          <a href="Apps.html" class="btn btn-blue">View All Apps <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-        <div class="grid-2">
-          <article class="resource-box">
-            <div>
-              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                <span class="resource-tag" style="background: var(--blue-light); color: var(--blue-primary);">Desktop Software</span>
-                <a href="https://github.com/shahab-shahidi/Peyk" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted);"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              </div>
-              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px;">Peyk</h3>
-              <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 20px;">A specialized desktop application for academic workflow, data management, and research productivity.</p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="https://github.com/shahab-shahidi/Peyk" target="_blank" rel="noopener noreferrer" class="btn btn-emerald-outline">
-                <i class="fa-brands fa-github"></i> Repository
-              </a>
-              <a href="Apps.html" class="btn btn-white">
-                <i class="fa-solid fa-download"></i> Releases
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="card" id="talks">
-        <div class="section-header">
-          <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> Talks & Presentations</h2>
-          <a href="Talks.html" class="btn btn-blue">View All Talks <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-        <div id="latestTalksList">
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Loading latest talks...</p>
-        </div>
-      </section>
-
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <p>&copy; Shahab Shahidi. Academic website.</p>
-    </div>
+    <p>&copy; 2026 Shahab Shahidi &bull; Associate Professor &bull; Department of Physics, Damghan University</p>
   </footer>
 
   <script>
     function escapeHTML(str) {
-      if (!str) return '';
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+    }
+
+    async function loadLatestPublications() {
+      const container = document.getElementById('latestPubList');
+      if (!container) return;
+
+      try {
+        const response = await fetch('papers.json');
+        if (!response.ok) throw new Error('Failed to load papers');
+        const papers = await response.json();
+
+        const latest = papers.slice(0, 3);
+        container.innerHTML = latest.map(paper => {
+          const authorText = paper.authors.join(', ');
+          const formattedAuthors = authorText.replace(/S\.\s*Shahidi/g, '<span class="author-highlight">S. Shahidi</span>');
+          
+          return `
+            <article class="pub-mini-card">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="resource-tag" style="background: var(--blue-soft); color: var(--blue-dark);">${escapeHTML(paper.year)}</span>
+                ${paper.journal ? `<span class="resource-tag" style="background: #f1f5f9; color: var(--text-muted);">${escapeHTML(paper.journal)}</span>` : ''}
+              </div>
+              <h3>
+                <a href="${paper.doi ? `https://doi.org/${escapeHTML(paper.doi)}` : (paper.arxiv ? `https://arxiv.org/abs/${escapeHTML(paper.arxiv)}` : '#')}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHTML(paper.title)}
+                </a>
+              </h3>
+              <div class="pub-meta">
+                <div>${formattedAuthors}</div>
+                <div style="display: flex; gap: 8px; margin-left: auto;">
+                  ${paper.arxiv ? `<a href="https://arxiv.org/abs/${escapeHTML(paper.arxiv)}" target="_blank" rel="noopener noreferrer" style="color: var(--blue-primary); text-decoration: none; font-weight: 600;"><i class="fa-solid fa-file-pdf"></i> arXiv</a>` : ''}
+                  ${paper.doi ? `<a href="https://doi.org/${escapeHTML(paper.doi)}" target="_blank" rel="noopener noreferrer" style="color: var(--blue-primary); text-decoration: none; font-weight: 600;"><i class="fa-solid fa-arrow-up-right-from-square"></i> DOI</a>` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (error) {
+        console.warn(error.message);
+      }
     }
 
     async function loadLatestTalks() {
@@ -544,8 +1074,8 @@
         container.innerHTML = parsedTalks.map(talk => `
           <article class="pub-mini-card">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-              ${talk.date ? `<span class="resource-tag" style="background: var(--blue-light); color: var(--blue-primary);">${escapeHTML(talk.date)}</span>` : ''}
-              <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); background: var(--bg-page); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border-card);">${escapeHTML(talk.ext)}</span>
+              ${talk.date ? `<span class="resource-tag" style="background: var(--blue-soft); color: var(--blue-dark);">${escapeHTML(talk.date)}</span>` : ''}
+              <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); background: #f1f5f9; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border-card);">${escapeHTML(talk.ext)}</span>
             </div>
             <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--blue-dark); margin: 0; line-height: 1.45;">
               <a href="${escapeHTML(talk.url)}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
@@ -562,6 +1092,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      loadLatestPublications();
       loadLatestTalks();
     });
   </script>
