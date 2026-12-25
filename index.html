@@ -1241,45 +1241,73 @@
     }
 
     async function loadLatestTalks() {
-      const container = document.getElementById('latest-talks-container');
+      const container = document.getElementById('latestTalksList');
       if (!container) return;
 
       try {
-        // استفاده از CDN بدون محدودیت Rate Limit
         let res = await fetch(`https://data.jsdelivr.com/v1/packages/gh/shahab-shahidi/Talks@main?structure=flat`);
         if (!res.ok) {
           res = await fetch(`https://data.jsdelivr.com/v1/packages/gh/shahab-shahidi/Talks@master?structure=flat`);
         }
-
-        if (!res.ok) throw new Error("Unable to load latest talks.");
-
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        
         const data = await res.json();
-        const files = (data.files || []).filter(f => f.name.endsWith('.md') || f.name.endsWith('.html') || f.name.endsWith('.pdf'));
+        const files = data.files || [];
 
-        if (files.length === 0) {
-          container.innerHTML = `<div class="status-msg">No talks found.</div>`;
+        const items = [];
+        for (const file of files) {
+          const filePath = file.name.replace(/^\//, "");
+          const lower = filePath.toLowerCase();
+          if (lower.startsWith(".") || ["readme.md", "license", "index.html"].includes(lower)) continue;
+
+          // بررسی پسوندهای مجاز سخنرانی
+          if (!/\.(pdf|pptx|ppt|key|html|md)$/i.test(filePath)) continue;
+
+          const parts = filePath.split("/");
+          const fileName = parts.pop();
+          const folderPath = parts.join("/");
+
+          const fakeItem = {
+            name: fileName,
+            type: "file",
+            download_url: `https://cdn.jsdelivr.net/gh/shahab-shahidi/Talks@main/${filePath}`,
+            html_url: `https://github.com/shahab-shahidi/Talks/blob/main/${filePath}`
+          };
+
+          items.push(parseTalkEntry(fakeItem, folderPath));
+        }
+
+        if (items.length === 0) {
+          container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No talks found.</p>`;
           return;
         }
 
-        // نمایش آخرین موارد
-        let html = `<div class="talks-list">`;
-        files.slice(0, 3).forEach(file => {
-          const fileName = file.name.split('/').pop().replace(/\.[^/.]+$/, '');
-          const rawUrl = `https://raw.githubusercontent.com/shahab-shahidi/Talks/main/${file.name.replace(/^\//, '')}`;
-          html += `
-            <div class="talk-item" style="padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 600; color: var(--text-main);">${fileName}</span>
-              <a href="${rawUrl}" target="_blank" class="btn btn-blue" style="padding: 4px 10px; font-size: 0.8rem;">View Talk</a>
+        // مرتب‌سازی بر اساس تاریخ جدیدتر و نمایش ۲ مورد آخر
+        items.sort((a, b) => b.sortKey.localeCompare(a.sortKey) || a.title.localeCompare(b.title));
+        const latestItems = items.slice(0, 2);
+
+        container.innerHTML = latestItems.map(item => `
+          <div class="talk-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: 8px; margin-bottom: 8px;">
+            <div>
+              <div style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">
+                <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">${escapeHTML(item.title)}</a>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
+                ${escapeHTML(item.folder ? `${item.folder} / ${item.ext}` : item.ext)} ${item.date ? `&bull; ${escapeHTML(item.date)}` : ''}
+              </div>
             </div>
-          `;
-        });
-        html += `</div>`;
-        container.innerHTML = html;
+            <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-blue" style="padding: 6px 12px; font-size: 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; background: var(--blue-primary); color: white; border-radius: 6px;">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
+            </a>
+          </div>
+        `).join('');
 
       } catch (err) {
-        container.innerHTML = `<div class="status-msg" style="color: #b91c1c;"><i class="fa-solid fa-triangle-exclamation"></i> Unable to load latest talks at this time.</div>`;
+        console.error("Error loading latest talks", err);
+        container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">Unable to load latest talks at this time.</p>`;
       }
     }
+
 
     document.addEventListener('DOMContentLoaded', loadLatestTalks);
 
