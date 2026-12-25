@@ -246,89 +246,107 @@
   <script>
     const ALLOWED_EXTENSIONS = ['.pdf', '.nb', '.zip', '.tar.gz', '.rar', '.py', '.txt'];
 
-    function getFileIconClass(filename) {
-      const lower = filename.toLowerCase();
-      if (lower.endsWith('.pdf')) return 'fa-file-pdf icon-pdf';
-      if (lower.endsWith('.nb')) return 'fa-file-code icon-nb';
-      if (lower.endsWith('.py')) return 'fa-brands fa-python icon-py';
-      if (lower.endsWith('.zip') || lower.endsWith('.tar.gz') || lower.endsWith('.rar')) return 'fa-file-zipper icon-zip';
-      return 'fa-file-lines icon-doc';
+    function getFileIcon(filename) {
+      const ext = filename.substring(filename.lastIndexOf('.')).toLowerCase();
+      switch (ext) {
+        case '.pdf': return 'fa-file-pdf';
+        case '.nb': return 'fa-file-code';
+        case '.py': return 'fa-brands fa-python';
+        case '.zip':
+        case '.tar.gz':
+        case '.rar': return 'fa-file-zipper';
+        default: return 'fa-file-lines';
+      }
     }
 
-    function buildTree(fileList, repoName, branch = 'main') {
-      const root = { name: '', type: 'dir', children: {} };
+    function formatDisplayName(name) {
+      let clean = name.replace(/\.[^/.]+$/, '');
+      clean = clean.replace(/^[0-9]+[_\-\s.]+/, '');
+      clean = clean.replace(/[_\-]+/g, ' ');
+      return clean.trim() || name;
+    }
 
-      fileList.forEach(item => {
+    function buildTree(items, repoName, branch) {
+      const root = { folders: {}, files: [] };
+
+      for (const item of items) {
         const parts = item.path.split('/');
+        const fileName = parts.pop();
         let current = root;
 
-        for (let i = 0; i < parts.length; i++) {
-          const part = parts[i];
-          const isFile = (i === parts.length - 1);
-
-          if (isFile) {
-            current.children[part] = {
-              name: part,
-              type: 'file',
-              path: item.path,
-              rawUrl: `https://raw.githubusercontent.com/shahab-shahidi/${repoName}/${branch}/${item.path}`
-            };
-          } else {
-            if (!current.children[part]) {
-              current.children[part] = { name: part, type: 'dir', children: {} };
-            }
-            current = current.children[part];
+        for (const folderName of parts) {
+          if (!current.folders[folderName]) {
+            current.folders[folderName] = { folders: {}, files: [] };
           }
+          current = current.folders[folderName];
         }
-      });
+
+        const encodedPath = item.path.split('/').map(encodeURIComponent).join('/');
+        current.files.push({
+          name: fileName,
+          displayName: formatDisplayName(fileName),
+          downloadUrl: `https://raw.githubusercontent.com/shahab-shahidi/${repoName}/${branch}/${encodedPath}`
+        });
+      }
 
       return root;
     }
 
+    function countFiles(node) {
+      let total = node.files.length;
+      for (const sub of Object.values(node.folders)) {
+        total += countFiles(sub);
+      }
+      return total;
+    }
+
     function renderNode(node) {
-      const keys = Object.keys(node.children || {});
-      if (keys.length === 0) return '';
+      let html = '';
 
-      keys.sort((a, b) => {
-        const itemA = node.children[a];
-        const itemB = node.children[b];
-        if (itemA.type !== itemB.type) {
-          return itemA.type === 'dir' ? -1 : 1;
-        }
-        return a.localeCompare(b);
-      });
+      // Render folders first (sorted alphabetically)
+      const folderNames = Object.keys(node.folders).sort((a, b) => a.localeCompare(b));
+      for (const folderName of folderNames) {
+        const subNode = node.folders[folderName];
+        const totalFiles = countFiles(subNode);
+        if (totalFiles === 0) continue;
 
-      let html = `<div class="tree-branch">`;
-
-      for (const key of keys) {
-        const item = node.children[key];
-
-        if (item.type === 'dir') {
-          html += `
-            <details class="tree-folder" open>
-              <summary>
-                <i class="fa-solid fa-folder icon-folder"></i>
-                <span class="tree-name">${item.name}</span>
-              </summary>
-              <div class="tree-content">
-                ${renderNode(item)}
-              </div>
-            </details>
-          `;
-        } else {
-          html += `
-            <div class="tree-file">
-              <i class="fa-solid ${getFileIconClass(item.name)}"></i>
-              <a href="${item.rawUrl}" target="_blank" rel="noopener noreferrer" class="tree-file-link">
-                ${item.name}
-              </a>
-              <span class="file-badge">${item.name.split('.').pop().toUpperCase()}</span>
+        html += `
+          <details class="folder-group" open>
+            <summary>
+              <span class="folder-title">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>${formatDisplayName(folderName)}</span>
+              </span>
+              <span class="folder-meta">
+                <span>${totalFiles} ${totalFiles === 1 ? 'file' : 'files'}</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+              </span>
+            </summary>
+            <div class="folder-content">
+              ${renderNode(subNode)}
             </div>
-          `;
-        }
+          </details>
+        `;
       }
 
-      html += `</div>`;
+      // Render files in current directory (sorted alphabetically)
+      if (node.files.length > 0) {
+        const sortedFiles = [...node.files].sort((a, b) => a.name.localeCompare(b.name));
+        html += `<div class="file-list">`;
+        html += sortedFiles.map(file => `
+          <div class="file-item">
+            <div class="file-info">
+              <i class="fa-solid ${getFileIcon(file.name)}"></i>
+              <span class="file-name" title="${file.name}">${file.displayName}</span>
+            </div>
+            <a href="${file.downloadUrl}" target="_blank" class="btn-download" title="Download">
+              <i class="fa-solid fa-download"></i>
+            </a>
+          </div>
+        `).join('');
+        html += `</div>`;
+      }
+
       return html;
     }
 
@@ -336,34 +354,34 @@
       const container = document.getElementById(containerId);
 
       try {
-        let branch = 'main';
-        let items = [];
+        let defaultBranch = 'main';
+        let rawTree = [];
 
-        // Attempt retrieval via jsDelivr CDN API
-        let res = await fetch(`https://data.jsdelivr.com/v1/packages/gh/shahab-shahidi/${repoName}@main?structure=flat`);
-        if (!res.ok) {
-          branch = 'master';
-          res = await fetch(`https://data.jsdelivr.com/v1/packages/gh/shahab-shahidi/${repoName}@master?structure=flat`);
+        // دریافت لیست مستقیم و نامحدود از CDN بدون افتادن در محدودیت گیت‌هاب
+        let cdnRes = await fetch(`https://data.jsdelivr.com/v1/packages/gh/shahab-shahidi/${repoName}@main?structure=flat`);
+        if (!cdnRes.ok) {
+          defaultBranch = 'master';
+          cdnRes = await fetch(`https://data.jsdelivr.com/v1/packages/gh/shahab-shahidi/${repoName}@master?structure=flat`);
         }
 
-        if (res.ok) {
-          const data = await res.json();
-          items = (data.files || []).map(file => ({
-            path: file.name.startsWith('/') ? file.name.slice(1) : file.name
+        if (cdnRes.ok) {
+          const cdnData = await cdnRes.json();
+          rawTree = (cdnData.files || []).map(f => ({
+            path: f.name.startsWith('/') ? f.name.slice(1) : f.name
           }));
         } else {
-          // Direct GitHub fallback
-          const treeRes = await fetch(`https://api.github.com/repos/shahab-shahidi/${repoName}/git/trees/${branch}?recursive=1`);
+          // در صورت بروز هرگونه اختلال در شبکه کمکی
+          const treeRes = await fetch(`https://api.github.com/repos/shahab-shahidi/${repoName}/git/trees/${defaultBranch}?recursive=1`);
           if (!treeRes.ok) {
             if (treeRes.status === 403) throw new Error("API rate limit exceeded. Please try again later.");
             throw new Error("Failed to fetch repository tree.");
           }
           const treeData = await treeRes.json();
-          items = (treeData.tree || []).filter(item => item.type === 'blob');
+          rawTree = (treeData.tree || []).filter(item => item.type === 'blob');
         }
 
         // Filter for allowed document files and ignore hidden files/folders
-        const filteredItems = items.filter(item => {
+        const filteredItems = rawTree.filter(item => {
           const segments = item.path.split('/');
           if (segments.some(seg => seg.startsWith('.'))) return false;
           const lower = item.path.toLowerCase();
@@ -380,8 +398,9 @@
           return;
         }
 
-        const tree = buildTree(filteredItems, repoName, branch);
+        const tree = buildTree(filteredItems, repoName, defaultBranch);
         container.classList.remove('status-msg');
+        container.classList.add('tree-root');
         container.innerHTML = renderNode(tree);
 
       } catch (error) {
@@ -398,8 +417,7 @@
       fetchRepoFiles('AnalyticalMechanics', 'analytical-files');
       fetchRepoFiles('FluidMechanics', 'fluid-files');
     });
-
   </script>
-
 </body>
 </html>
+
